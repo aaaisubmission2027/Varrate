@@ -1,0 +1,16 @@
+{
+  "varrate_mass_fixed_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "gov_report": {
+      "mean": 29.02,
+      "n": 200,
+      "std": 4.422,
+      "ci95": 0.613
+    }
+  }
+}
