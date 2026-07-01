@@ -1,0 +1,42 @@
+{
+  "pca_kr20": {
+    "passage_retrieval_en": {
+      "mean": 88.0,
+      "n": 200,
+      "std": 32.496,
+      "ci95": 4.504
+    },
+    "musique": {
+      "mean": 31.78,
+      "n": 200,
+      "std": 41.116,
+      "ci95": 5.698
+    },
+    "gov_report": {
+      "mean": 30.36,
+      "n": 200,
+      "std": 5.394,
+      "ci95": 0.748
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 33.55,
+      "n": 200,
+      "std": 43.07,
+      "ci95": 5.969
+    },
+    "gov_report": {
+      "mean": 30.02,
+      "n": 200,
+      "std": 4.745,
+      "ci95": 0.658
+    }
+  }
+}

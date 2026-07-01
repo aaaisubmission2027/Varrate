@@ -1,0 +1,73 @@
+"""Single-model-load runner: loads the kv-press pipeline ONCE, then runs many (config, task) combos through the
+SAME pipeline + calculate_metrics (parity with evaluate.py: same query_aware transform, same groupby-context
+inference, same scorer). Removes the per-eval model-reload tax. Configs/tasks/fraction via env.
+  RUN_CONFIGS = comma list of: full | snapkv:KR | pca:KR | router:KR:FRAC[:inv]
+  RUN_TASKS   = space list of LongBench tasks ; RUN_FRACTION (default 1.0) ; arg1 = output dir."""
+import os, glob, json, sys, torch
+from datasets import load_dataset
+from transformers import pipeline
+from benchmarks.longbench.calculate_metrics import calculate_metrics, dataset2metric
+import numpy as np
+from pca_press import PCAPress
+from router_press import RouterPress
+from varrate_press import VarRatePress
+from kvpress import SnapKVPress, MergingPress
+
+MODEL = os.environ.get("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
+PCA_BASES = os.environ.get("PCA_BASES", "/path/to/team_workdir/pca_bases_llama31.pt"); RT_BASES = "/path/to/team_workdir/router_bases_llama31.pt"
+OUTDIR = sys.argv[1] if len(sys.argv) > 1 else "/path/to/team_workdir/kvpress_results/router_run"
+TASKS = os.environ.get("RUN_TASKS", "gov_report trec").split()
+CONFIGS = os.environ.get("RUN_CONFIGS", "full,snapkv:0.45,pca:0.45,router:0.45:0.5").split(",")
+FRACTION = float(os.environ.get("RUN_FRACTION", "1.0"))
+os.makedirs(OUTDIR, exist_ok=True)
+
+print("loading pipeline (once)...", flush=True)
+pipe = pipeline("kv-press-text-generation", model=MODEL, model_kwargs={}, trust_remote_code=True, device_map="auto")
+pipe.model.eval(); print("pipeline loaded", flush=True)
+hub = os.path.join(os.environ.get("HF_HOME", "/path/to/team_workdir/hf_cache"), "hub")
+snap = sorted(glob.glob(f"{hub}/datasets--Xnhyacinth--LongBench/snapshots/*"))[-1]
+
+def make_press(spec):
+    p = spec.split(":"); name = p[0]
+    if name == "full": return None, "full"
+    if name == "snapkv":
+        kr = float(p[1]); pr = SnapKVPress(); pr.compression_ratio = 1 - kr; return pr, f"snapkv_kr{int(kr*100)}"
+    if name == "merging":                                            # SnapKV select, but MERGE evicted values into survivors
+        kr = float(p[1]); pr = MergingPress(SnapKVPress()); pr.compression_ratio = 1 - kr; return pr, f"merging_kr{int(kr*100)}"
+    if name == "pca":
+        kr = float(p[1]); return PCAPress(PCA_BASES, target_kr=kr), f"pca_kr{int(kr*100)}"
+    if name == "varrate":
+        kr = float(p[1]); sig = p[2] if len(p) > 2 else "mass"; al = p[3] if len(p) > 3 else "waterfill"
+        suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
+        return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
+    if name == "router":
+        kr = float(p[1]); fr = float(p[2]); inv = len(p) > 3 and p[3] == "inv"
+        pr = RouterPress(RT_BASES); pr.target_kr = kr; pr.diffuse_frac = fr; pr.invert = inv; pr.compression_ratio = 1 - kr
+        return pr, f"router_kr{int(kr*100)}_f{int(fr*100)}{'_inv' if inv else ''}"
+    raise ValueError(spec)
+
+results = {}
+for task in TASKS:
+    df0 = load_dataset("parquet", data_files=glob.glob(f"{snap}/{task}/*.parquet"), split="train").to_pandas()
+    if FRACTION < 1.0: df0 = df0.sample(frac=FRACTION, random_state=42).reset_index(drop=True)
+    df0["context"] = df0["context"] + df0["question"]; df0["question"] = ""        # query_aware transform
+    for spec in CONFIGS:
+        press, tag = make_press(spec)
+        df = df0.copy(); df["predicted_answer"] = None
+        for context, g in df.groupby("context"):
+            qs = g["question"].to_list(); mnt = int(g["max_new_tokens"].iloc[0]); ap = g["answer_prefix"].iloc[0]
+            with torch.inference_mode():
+                out = pipe(context, questions=qs, answer_prefix=ap, press=press, max_new_tokens=mnt, max_context_length=None)
+            df.loc[g.index, "predicted_answer"] = out["answers"]
+        score = calculate_metrics(df)
+        mfn = dataset2metric[df["task"].iloc[0]]                                    # per-example metric for CIs
+        pex = [100.0 * max(mfn(str(df["predicted_answer"].iloc[i] or "").lstrip(), gt,
+                               all_classes=df["all_classes"].iloc[i]) for gt in df["answers"].iloc[i])
+               for i in range(len(df))]
+        n = len(pex); sd = float(np.std(pex))
+        results.setdefault(tag, {})[task] = {"mean": score, "n": n, "std": round(sd, 3),
+                                             "ci95": round(1.96 * sd / max(1, n) ** 0.5, 3)}
+        print(f"  [{tag}] {task} = {score} (n={n}, ±{1.96*sd/max(1,n)**0.5:.2f})", flush=True)
+        json.dump(results, open(f"{OUTDIR}/results.json", "w"), indent=2)
+        torch.cuda.empty_cache()
+print("RUN_DONE", flush=True)

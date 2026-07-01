@@ -1,0 +1,82 @@
+{
+  "full": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "snapkv_kr15": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "pca_kr15": {
+    "passage_retrieval_en": {
+      "mean": 56.38,
+      "n": 200,
+      "std": 49.497,
+      "ci95": 6.86
+    }
+  },
+  "varrate_kr15": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "pca_kr20": {
+    "passage_retrieval_en": {
+      "mean": 74.5,
+      "n": 200,
+      "std": 43.586,
+      "ci95": 6.041
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "snapkv_kr25": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "pca_kr25": {
+    "passage_retrieval_en": {
+      "mean": 82.0,
+      "n": 200,
+      "std": 38.419,
+      "ci95": 5.325
+    }
+  },
+  "varrate_kr25": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  }
+}

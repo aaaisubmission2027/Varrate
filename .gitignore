@@ -1,0 +1,8 @@
+*.pt
+*.safetensors
+__pycache__/
+*.pyc
+*.out
+*.err
+hf_cache/
+token

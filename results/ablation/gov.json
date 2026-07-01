@@ -1,0 +1,26 @@
+{
+  "pca_kr20": {
+    "gov_report": {
+      "mean": 30.07,
+      "n": 200,
+      "std": 5.051,
+      "ci95": 0.7
+    }
+  },
+  "varrate_kr20": {
+    "gov_report": {
+      "mean": 30.45,
+      "n": 200,
+      "std": 4.962,
+      "ci95": 0.688
+    }
+  },
+  "varrate_random_waterfill_kr20": {
+    "gov_report": {
+      "mean": 29.64,
+      "n": 200,
+      "std": 4.783,
+      "ci95": 0.663
+    }
+  }
+}
