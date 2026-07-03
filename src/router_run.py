@@ -11,7 +11,8 @@ import numpy as np
 from pca_press import PCAPress
 from router_press import RouterPress
 from varrate_press import VarRatePress
-from kvpress import SnapKVPress, MergingPress
+from kivi_press import KIVIPress
+from kvpress import SnapKVPress, MergingPress, PyramidKVPress, AdaKVPress
 
 MODEL = os.environ.get("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
 PCA_BASES = os.environ.get("PCA_BASES", "/path/to/team_workdir/pca_bases_llama31.pt"); RT_BASES = "/path/to/team_workdir/router_bases_llama31.pt"
@@ -34,6 +35,13 @@ def make_press(spec):
         kr = float(p[1]); pr = SnapKVPress(); pr.compression_ratio = 1 - kr; return pr, f"snapkv_kr{int(kr*100)}"
     if name == "merging":                                            # SnapKV select, but MERGE evicted values into survivors
         kr = float(p[1]); pr = MergingPress(SnapKVPress()); pr.compression_ratio = 1 - kr; return pr, f"merging_kr{int(kr*100)}"
+    if name == "pyramidkv":                                          # PyramidKV: layer-wise pyramid budget on SnapKV scoring (NeurIPS-family baseline)
+        kr = float(p[1]); pr = PyramidKVPress(); pr.compression_ratio = 1 - kr; return pr, f"pyramidkv_kr{int(kr*100)}"
+    if name == "adakv":                                              # Ada-KV: head-wise adaptive budget wrapping SnapKV (NeurIPS 2025)
+        kr = float(p[1]); pr = AdaKVPress(press=SnapKVPress()); pr.compression_ratio = 1 - kr; return pr, f"adakv_kr{int(kr*100)}"
+    if name == "kivi":                                               # KIVI-style quant (per-channel keys, per-token values); k[:v] bits
+        kb = int(p[1]); vb = int(p[2]) if len(p) > 2 else kb
+        pr = KIVIPress(k_bits=kb, v_bits=vb); return pr, f"kivi_k{kb}v{vb}"
     if name == "pca":
         kr = float(p[1]); return PCAPress(PCA_BASES, target_kr=kr), f"pca_kr{int(kr*100)}"
     if name == "varrate":
