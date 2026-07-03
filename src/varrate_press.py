@@ -32,14 +32,24 @@ def waterfill(s, B, rmin, rmax, iters=60):
 
 class VarRatePress(BasePress):
     def __init__(self, bases_path, target_kr=0.20, stride=16, knn=4, recent=64, rmin=16, window=64,
-                 signal="mass", alloc="waterfill"):                               # ablation knobs
+                 signal="mass", alloc="waterfill", qbits=16):                     # qbits<16 -> compose w/ coefficient quantization
         self.bases_path = bases_path; self.bases = None
         self.target_kr = target_kr; self.stride = stride; self.knn = knn; self.recent = recent; self.rmin = rmin
-        self.signal = signal; self.alloc = alloc
+        self.signal = signal; self.alloc = alloc; self.qbits = qbits
         self.snap = SnapKVPress(window_size=window); self.compression_ratio = 1.0 - target_kr
 
     def _load(self):
         if self.bases is None: self.bases = torch.load(self.bases_path, map_location="cpu")
+
+    @staticmethod
+    def _gwq(x, bits, group=32):                                              # group-wise quant->dequant of low-rank coeffs
+        L, D = x.shape
+        if D % group != 0: return x
+        xg = x.reshape(L, D // group, group); qmax = 2 ** bits - 1
+        mn = xg.amin(-1, keepdim=True); mx = xg.amax(-1, keepdim=True)
+        scale = (mx - mn).clamp_min(1e-6) / qmax
+        q = ((xg - mn) / scale).round().clamp_(0, qmax)
+        return (q * scale + mn).reshape(L, D)
 
     def compress(self, module, hidden_states, keys, values, attentions, kwargs):
         self._load(); l = module.layer_idx
@@ -70,6 +80,7 @@ class VarRatePress(BasePress):
         rvec = torch.zeros(L, device=keys.device); rvec[coded] = rc.float()   # fixed-split rc inherits bf16; cast to match rvec
         Vh = self.bases[l].to(keys.device, torch.float32)
         cproj = (kv - rm) @ Vh.T                                                   # [L, maxr]
+        if self.qbits < 16: cproj = self._gwq(cproj, self.qbits)                   # compose: quantize the low-rank coefficients
         M = (torch.arange(maxr, device=keys.device)[None] < rvec[:, None]).float()
         kvh = rm + (cproj * M) @ Vh; kvh[ism] = kv[ism]
         khp = kvh[:, :Dh].reshape(L, nkv, dh).permute(1, 0, 2)[None]

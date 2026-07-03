@@ -48,6 +48,9 @@ def make_press(spec):
         kr = float(p[1]); sig = p[2] if len(p) > 2 else "mass"; al = p[3] if len(p) > 3 else "waterfill"
         suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
         return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
+    if name == "varrateq":                                           # VarRate composed with coefficient quantization (varrateq:KR:BITS)
+        kr = float(p[1]); qb = int(p[2]) if len(p) > 2 else 4
+        return VarRatePress(PCA_BASES, target_kr=kr, qbits=qb), f"varrate_q{qb}_kr{int(kr*100)}"
     if name == "router":
         kr = float(p[1]); fr = float(p[2]); inv = len(p) > 3 and p[3] == "inv"
         pr = RouterPress(RT_BASES); pr.target_kr = kr; pr.diffuse_frac = fr; pr.invert = inv; pr.compression_ratio = 1 - kr

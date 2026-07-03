@@ -1,0 +1,30 @@
+{
+  "kivi_k2v2": {
+    "passage_retrieval_en": {
+      "mean": 94.95,
+      "n": 200,
+      "std": 21.331,
+      "ci95": 2.956
+    },
+    "musique": {
+      "mean": 30.82,
+      "n": 200,
+      "std": 40.489,
+      "ci95": 5.611
+    }
+  },
+  "kivi_k4v4": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 29.18,
+      "n": 200,
+      "std": 38.111,
+      "ci95": 5.282
+    }
+  }
+}

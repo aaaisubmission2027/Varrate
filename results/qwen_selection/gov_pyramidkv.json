@@ -1,0 +1,26 @@
+{
+  "pyramidkv_kr15": {
+    "gov_report": {
+      "mean": 26.34,
+      "n": 200,
+      "std": 4.827,
+      "ci95": 0.669
+    }
+  },
+  "pyramidkv_kr20": {
+    "gov_report": {
+      "mean": 26.65,
+      "n": 200,
+      "std": 4.25,
+      "ci95": 0.589
+    }
+  },
+  "pyramidkv_kr25": {
+    "gov_report": {
+      "mean": 27.39,
+      "n": 200,
+      "std": 4.522,
+      "ci95": 0.627
+    }
+  }
+}
