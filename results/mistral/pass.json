@@ -1,0 +1,146 @@
+{
+  "full": {
+    "passage_retrieval_en": {
+      "mean": 75.62,
+      "n": 200,
+      "std": 35.62,
+      "ci95": 4.937
+    }
+  },
+  "snapkv_kr15": {
+    "passage_retrieval_en": {
+      "mean": 75.07,
+      "n": 200,
+      "std": 35.139,
+      "ci95": 4.87
+    }
+  },
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 75.6,
+      "n": 200,
+      "std": 34.898,
+      "ci95": 4.837
+    }
+  },
+  "snapkv_kr25": {
+    "passage_retrieval_en": {
+      "mean": 74.22,
+      "n": 200,
+      "std": 35.423,
+      "ci95": 4.909
+    }
+  },
+  "pca_kr15": {
+    "passage_retrieval_en": {
+      "mean": 29.07,
+      "n": 200,
+      "std": 44.758,
+      "ci95": 6.203
+    }
+  },
+  "pca_kr20": {
+    "passage_retrieval_en": {
+      "mean": 54.21,
+      "n": 200,
+      "std": 46.629,
+      "ci95": 6.463
+    }
+  },
+  "pca_kr25": {
+    "passage_retrieval_en": {
+      "mean": 62.43,
+      "n": 200,
+      "std": 44.04,
+      "ci95": 6.104
+    }
+  },
+  "varrate_kr15": {
+    "passage_retrieval_en": {
+      "mean": 73.57,
+      "n": 200,
+      "std": 38.081,
+      "ci95": 5.278
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 73.28,
+      "n": 200,
+      "std": 37.79,
+      "ci95": 5.237
+    }
+  },
+  "varrate_kr25": {
+    "passage_retrieval_en": {
+      "mean": 74.03,
+      "n": 200,
+      "std": 37.485,
+      "ci95": 5.195
+    }
+  },
+  "pyramidkv_kr15": {
+    "passage_retrieval_en": {
+      "mean": 74.32,
+      "n": 200,
+      "std": 36.696,
+      "ci95": 5.086
+    }
+  },
+  "pyramidkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 75.72,
+      "n": 200,
+      "std": 35.273,
+      "ci95": 4.889
+    }
+  },
+  "pyramidkv_kr25": {
+    "passage_retrieval_en": {
+      "mean": 76.65,
+      "n": 200,
+      "std": 34.759,
+      "ci95": 4.817
+    }
+  },
+  "adakv_kr15": {
+    "passage_retrieval_en": {
+      "mean": 75.77,
+      "n": 200,
+      "std": 34.975,
+      "ci95": 4.847
+    }
+  },
+  "adakv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 75.85,
+      "n": 200,
+      "std": 34.893,
+      "ci95": 4.836
+    }
+  },
+  "adakv_kr25": {
+    "passage_retrieval_en": {
+      "mean": 75.99,
+      "n": 200,
+      "std": 35.352,
+      "ci95": 4.9
+    }
+  },
+  "kivi_k2v2": {
+    "passage_retrieval_en": {
+      "mean": 73.09,
+      "n": 200,
+      "std": 37.306,
+      "ci95": 5.17
+    }
+  },
+  "kivi_k4v4": {
+    "passage_retrieval_en": {
+      "mean": 76.57,
+      "n": 200,
+      "std": 35.497,
+      "ci95": 4.92
+    }
+  }
+}

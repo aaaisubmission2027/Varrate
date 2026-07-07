@@ -1,0 +1,42 @@
+{
+  "pyramidkv_kr15": {
+    "gov_report": {
+      "mean": 25.44,
+      "n": 200,
+      "std": 4.787,
+      "ci95": 0.663
+    }
+  },
+  "pyramidkv_kr20": {
+    "gov_report": {
+      "mean": 26.67,
+      "n": 200,
+      "std": 5.091,
+      "ci95": 0.706
+    }
+  },
+  "pyramidkv_kr25": {
+    "gov_report": {
+      "mean": 27.26,
+      "n": 200,
+      "std": 5.29,
+      "ci95": 0.733
+    }
+  },
+  "adakv_kr15": {
+    "gov_report": {
+      "mean": 25.65,
+      "n": 200,
+      "std": 5.231,
+      "ci95": 0.725
+    }
+  },
+  "adakv_kr20": {
+    "gov_report": {
+      "mean": 26.64,
+      "n": 200,
+      "std": 5.177,
+      "ci95": 0.718
+    }
+  }
+}

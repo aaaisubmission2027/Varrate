@@ -1,0 +1,26 @@
+{
+  "varrate_kr15": {
+    "gov_report": {
+      "mean": 27.69,
+      "n": 200,
+      "std": 5.168,
+      "ci95": 0.716
+    }
+  },
+  "varrate_kr20": {
+    "gov_report": {
+      "mean": 29.33,
+      "n": 200,
+      "std": 5.377,
+      "ci95": 0.745
+    }
+  },
+  "varrate_kr25": {
+    "gov_report": {
+      "mean": 30.68,
+      "n": 200,
+      "std": 5.996,
+      "ci95": 0.831
+    }
+  }
+}
