@@ -1,0 +1,66 @@
+{
+  "full": {
+    "multi_news": {
+      "mean": 27.06,
+      "n": 200,
+      "std": 6.123,
+      "ci95": 0.849
+    }
+  },
+  "varrate_kr20": {
+    "multi_news": {
+      "mean": 24.49,
+      "n": 200,
+      "std": 4.968,
+      "ci95": 0.689
+    }
+  },
+  "pca_kr20": {
+    "multi_news": {
+      "mean": 24.73,
+      "n": 200,
+      "std": 5.632,
+      "ci95": 0.78
+    }
+  },
+  "snapkv_kr20": {
+    "multi_news": {
+      "mean": 22.72,
+      "n": 200,
+      "std": 5.251,
+      "ci95": 0.728
+    }
+  },
+  "pyramidkv_kr20": {
+    "multi_news": {
+      "mean": 22.53,
+      "n": 200,
+      "std": 5.336,
+      "ci95": 0.739
+    }
+  },
+  "adakv_kr20": {
+    "multi_news": {
+      "mean": 23.28,
+      "n": 200,
+      "std": 5.32,
+      "ci95": 0.737
+    }
+  },
+  "kivi_k2v2": {
+    "multi_news": {
+      "mean": 27.34,
+      "n": 200,
+      "std": 6.284,
+      "ci95": 0.871
+    }
+  },
+  "kivi_k4v4": {
+    "multi_news": {
+      "mean": 27.15,
+      "n": 200,
+      "std": 5.879,
+      "ci95": 0.815
+    }
+  }
+}

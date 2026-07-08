@@ -1,0 +1,86 @@
+{
+  "varrate_kr30": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 33.22,
+      "n": 200,
+      "std": 43.397,
+      "ci95": 6.014
+    }
+  },
+  "varrate_kr50": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 33.59,
+      "n": 200,
+      "std": 43.39,
+      "ci95": 6.013
+    }
+  },
+  "varrate_kr70": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 34.33,
+      "n": 200,
+      "std": 43.81,
+      "ci95": 6.072
+    }
+  },
+  "pca_kr30": {
+    "passage_retrieval_en": {
+      "mean": 99.0,
+      "n": 200,
+      "std": 9.95,
+      "ci95": 1.379
+    },
+    "musique": {
+      "mean": 31.72,
+      "n": 200,
+      "std": 41.718,
+      "ci95": 5.782
+    }
+  },
+  "pca_kr50": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 34.03,
+      "n": 200,
+      "std": 43.564,
+      "ci95": 6.038
+    }
+  },
+  "pca_kr70": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 34.33,
+      "n": 200,
+      "std": 43.81,
+      "ci95": 6.072
+    }
+  }
+}
