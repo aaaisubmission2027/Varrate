@@ -1,0 +1,42 @@
+{
+  "full": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    },
+    "musique": {
+      "mean": 32.76,
+      "n": 200,
+      "std": 43.168,
+      "ci95": 5.983
+    },
+    "qasper": {
+      "mean": 47.2,
+      "n": 200,
+      "std": 36.437,
+      "ci95": 5.05
+    }
+  },
+  "expectedattn_kr50": {
+    "passage_retrieval_en": {
+      "mean": 98.0,
+      "n": 200,
+      "std": 14.0,
+      "ci95": 1.94
+    },
+    "musique": {
+      "mean": 32.56,
+      "n": 200,
+      "std": 42.68,
+      "ci95": 5.915
+    },
+    "qasper": {
+      "mean": 45.94,
+      "n": 200,
+      "std": 35.034,
+      "ci95": 4.856
+    }
+  }
+}

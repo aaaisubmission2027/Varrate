@@ -1,0 +1,10 @@
+{
+  "varratefast_fp32_kr20": {
+    "gov_report": {
+      "mean": 30.45,
+      "n": 200,
+      "std": 4.962,
+      "ci95": 0.688
+    }
+  }
+}

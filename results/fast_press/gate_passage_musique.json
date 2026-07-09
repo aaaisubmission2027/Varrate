@@ -1,0 +1,30 @@
+{
+  "varratefast_fp32_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 31.97,
+      "n": 200,
+      "std": 42.765,
+      "ci95": 5.927
+    }
+  },
+  "varratefast_bf16_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 31.9,
+      "n": 200,
+      "std": 42.896,
+      "ci95": 5.945
+    }
+  }
+}

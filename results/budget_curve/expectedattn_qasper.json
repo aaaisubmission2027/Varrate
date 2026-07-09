@@ -1,0 +1,26 @@
+{
+  "expectedattn_kr50": {
+    "qasper": {
+      "mean": 46.17,
+      "n": 200,
+      "std": 35.342,
+      "ci95": 4.898
+    }
+  },
+  "expectedattn_kr25": {
+    "qasper": {
+      "mean": 40.1,
+      "n": 200,
+      "std": 33.38,
+      "ci95": 4.626
+    }
+  },
+  "expectedattn_kr10": {
+    "qasper": {
+      "mean": 28.58,
+      "n": 200,
+      "std": 27.711,
+      "ci95": 3.84
+    }
+  }
+}

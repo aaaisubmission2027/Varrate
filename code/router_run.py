@@ -11,6 +11,7 @@ import numpy as np
 from pca_press import PCAPress
 from router_press import RouterPress
 from varrate_press import VarRatePress
+from varrate_fast_press import VarRateFastPress
 from kivi_press import KIVIPress
 from kvpress import SnapKVPress, MergingPress, PyramidKVPress, AdaKVPress, ExpectedAttentionPress, KVzipPress
 
@@ -59,6 +60,14 @@ def make_press(spec):
         kr = float(p[1]); sig = p[2] if len(p) > 2 else "mass"; al = p[3] if len(p) > 3 else "waterfill"
         suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
         return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
+    if name == "varratestride":                                      # stride ablation: is the exact-reference budget the binding constraint?
+        kr = float(p[1]); st = int(p[2])
+        return VarRatePress(PCA_BASES, target_kr=kr, stride=st), f"varrate_s{st}_kr{int(kr*100)}"
+    if name == "varratefast":                                        # optimized impl of the SAME algorithm (supplementary)
+        kr = float(p[1]); dt = p[2] if len(p) > 2 else "bf16"
+        import torch as _t
+        return (VarRateFastPress(PCA_BASES, target_kr=kr, compute_dtype=(_t.float32 if dt == "fp32" else _t.bfloat16)),
+                f"varratefast_{dt}_kr{int(kr*100)}")
     if name == "varrateq":                                           # VarRate composed with coefficient quantization (varrateq:KR:BITS)
         kr = float(p[1]); qb = int(p[2]) if len(p) > 2 else 4
         return VarRatePress(PCA_BASES, target_kr=kr, qbits=qb), f"varrate_q{qb}_kr{int(kr*100)}"

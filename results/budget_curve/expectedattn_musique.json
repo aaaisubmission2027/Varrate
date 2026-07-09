@@ -1,0 +1,26 @@
+{
+  "expectedattn_kr50": {
+    "musique": {
+      "mean": 34.48,
+      "n": 200,
+      "std": 43.275,
+      "ci95": 5.998
+    }
+  },
+  "expectedattn_kr25": {
+    "musique": {
+      "mean": 26.14,
+      "n": 200,
+      "std": 39.35,
+      "ci95": 5.454
+    }
+  },
+  "expectedattn_kr10": {
+    "musique": {
+      "mean": 24.12,
+      "n": 200,
+      "std": 38.305,
+      "ci95": 5.309
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "ctx": 16384,
+  "t_full_ms": 1597.6197719573975,
+  "t_varrate_ms": 2316.8060779571533,
+  "overhead_pct": 45.016112007590614,
+  "compress_total_ms": 732.2590732574463,
+  "stages_ms": {
+    "unrotate_cat": 40.23270404338837,
+    "refs_cdist_knn": 238.0175347328186,
+    "salience_snapkv": 78.56025624275208,
+    "waterfill": 47.05689585208893,
+    "pca_project": 159.99488019943237,
+    "reconstruct": 145.7766408920288,
+    "rerotate": 22.620160222053528
+  },
+  "pca_flops_pct_of_forward": 1.6714536488169365
+}

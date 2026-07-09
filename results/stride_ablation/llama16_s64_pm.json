@@ -1,0 +1,16 @@
+{
+  "varrate_s64_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 33.37,
+      "n": 200,
+      "std": 42.867,
+      "ci95": 5.941
+    }
+  }
+}

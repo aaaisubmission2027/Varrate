@@ -19,13 +19,14 @@ import pandas as pd
 from transformers import pipeline
 from pca_press import PCAPress
 from varrate_press import VarRatePress
+from varrate_fast_press import VarRateFastPress
 from kivi_press import KIVIPress
 from kvpress import SnapKVPress, PyramidKVPress, AdaKVPress, ExpectedAttentionPress, KVzipPress
 
 # Storage semantics differ per family -- getting these wrong silently yields kv_ratio=1.0 for the maskers.
 MASKERS = {"kvzip", "adakv"}          # return keys/values UNCHANGED; set module.masked_key_indices (fake eviction)
 PRUNERS = {"snapkv", "expectedattn", "pyramidkv"}   # physically gather() a subset of tokens (pyramidkv: per-layer budget)
-CODECS  = {"varrate", "varrate_q4", "flat", "kivi2", "kivi4"}   # instrumented via press.fp
+CODECS  = {"varrate", "varrate_q4", "varrate_fast_fp32", "varrate_fast_bf16", "flat", "kivi2", "kivi4"}   # instrumented via press.fp
 
 MODEL = os.environ.get("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
 PCA_BASES = os.environ.get("PCA_BASES", "/path/to/team_workdir/pca_bases_llama31.pt")
@@ -54,6 +55,8 @@ def make_press(name):
     if name == "full": return None
     if name == "varrate": return VarRatePress(PCA_BASES, target_kr=KR)
     if name == "varrate_q4": return VarRatePress(PCA_BASES, target_kr=KR, qbits=4)   # composability point (§10)
+    if name == "varrate_fast_fp32": return VarRateFastPress(PCA_BASES, target_kr=KR, compute_dtype=torch.float32)
+    if name == "varrate_fast_bf16": return VarRateFastPress(PCA_BASES, target_kr=KR, compute_dtype=torch.bfloat16)
     if name == "flat": return PCAPress(PCA_BASES, target_kr=KR)
     if name == "snapkv": p = SnapKVPress(); p.compression_ratio = 1 - KR; return p
     if name == "pyramidkv": p = PyramidKVPress(); p.compression_ratio = 1 - KR; return p
@@ -107,7 +110,7 @@ def kv_bytes(name, press, shapes, L, masked):
             s = shapes.get(l)
             if s is None: total += full_layer; skipped += 1; continue
             total += 2 * (2 * s["nkv"] * s["dh"]) * s["L_out"]
-        elif name in ("varrate", "varrate_q4"):
+        elif name in ("varrate", "varrate_q4", "varrate_fast_fp32", "varrate_fast_bf16"):
             if f is None: total += full_layer; skipped += 1; continue
             qb = f["qbits"]                                   # coefficients: fp16, or qb bits + group min/scale
             cb = (2.0 * f["sum_r"] if qb >= 16                # fp16
@@ -131,8 +134,8 @@ def timed(context, press, mnt):
     torch.cuda.synchronize(); return time.time() - t
 
 
-methods = ["full", "varrate", "varrate_q4", "flat", "snapkv", "pyramidkv", "adakv",
-           "expectedattn", "kvzip", "kivi2", "kivi4"]
+methods = ["full", "varrate", "varrate_fast_fp32", "varrate_fast_bf16", "varrate_q4", "flat",
+           "snapkv", "pyramidkv", "adakv", "expectedattn", "kvzip", "kivi2", "kivi4"]
 rows = []
 print(f"\n{'ctx':>6s} {'method':13s} {'kv_MB':>9s} {'kv_ratio':>9s} {'prefill_s':>10s} {'pf_vs_full':>11s} "
       f"{'dec_tok/s':>10s} {'peak_GB':>8s}", flush=True)

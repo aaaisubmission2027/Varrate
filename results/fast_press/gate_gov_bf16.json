@@ -1,0 +1,10 @@
+{
+  "varratefast_bf16_kr20": {
+    "gov_report": {
+      "mean": 30.51,
+      "n": 200,
+      "std": 4.787,
+      "ci95": 0.663
+    }
+  }
+}

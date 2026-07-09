@@ -1,0 +1,18 @@
+{
+  "varrate_s32_kr10": {
+    "passage_retrieval_en": {
+      "mean": 76.0,
+      "n": 200,
+      "std": 42.708,
+      "ci95": 5.919
+    }
+  },
+  "varrate_s32_kr20": {
+    "passage_retrieval_en": {
+      "mean": 98.0,
+      "n": 200,
+      "std": 14.0,
+      "ci95": 1.94
+    }
+  }
+}

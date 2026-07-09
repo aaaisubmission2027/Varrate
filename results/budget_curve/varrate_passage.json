@@ -1,0 +1,26 @@
+{
+  "varrate_kr50": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    }
+  },
+  "varrate_kr25": {
+    "passage_retrieval_en": {
+      "mean": 98.5,
+      "n": 200,
+      "std": 12.155,
+      "ci95": 1.685
+    }
+  },
+  "varrate_kr10": {
+    "passage_retrieval_en": {
+      "mean": 45.0,
+      "n": 200,
+      "std": 49.749,
+      "ci95": 6.895
+    }
+  }
+}

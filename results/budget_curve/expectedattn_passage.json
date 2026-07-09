@@ -1,0 +1,26 @@
+{
+  "expectedattn_kr50": {
+    "passage_retrieval_en": {
+      "mean": 86.0,
+      "n": 200,
+      "std": 34.699,
+      "ci95": 4.809
+    }
+  },
+  "expectedattn_kr25": {
+    "passage_retrieval_en": {
+      "mean": 46.5,
+      "n": 200,
+      "std": 49.877,
+      "ci95": 6.913
+    }
+  },
+  "expectedattn_kr10": {
+    "passage_retrieval_en": {
+      "mean": 17.0,
+      "n": 200,
+      "std": 37.563,
+      "ci95": 5.206
+    }
+  }
+}
