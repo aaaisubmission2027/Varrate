@@ -1,0 +1,18 @@
+{
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 86.5,
+      "n": 200,
+      "std": 34.172,
+      "ci95": 4.736
+    }
+  },
+  "adakv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 88.0,
+      "n": 200,
+      "std": 32.496,
+      "ci95": 4.504
+    }
+  }
+}

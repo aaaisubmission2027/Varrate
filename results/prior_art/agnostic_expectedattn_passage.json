@@ -1,0 +1,10 @@
+{
+  "expectedattn_kr20": {
+    "passage_retrieval_en": {
+      "mean": 36.0,
+      "n": 200,
+      "std": 48.0,
+      "ci95": 6.652
+    }
+  }
+}

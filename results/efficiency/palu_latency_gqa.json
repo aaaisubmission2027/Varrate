@@ -1,0 +1,39 @@
+{
+  "ckpt_info": {
+    "rank_k": 76,
+    "rank_v": 342,
+    "n_groups": 2,
+    "n_layers": 32,
+    "rank_k_l0": 64,
+    "rank_v_l0": 704,
+    "nkv": 8,
+    "nh": 32,
+    "hid": 4096
+  },
+  "rows": [
+    {
+      "case": "A_palu_own_MHA_setting(control)",
+      "prompt_len": 4096,
+      "footprint": 0.5,
+      "base_ms": 0.5769,
+      "palu_ms": 8.9674,
+      "speedup": 0.064
+    },
+    {
+      "case": "A_palu_own_MHA_setting(control)",
+      "prompt_len": 8192,
+      "footprint": 0.5,
+      "base_ms": 0.8941,
+      "palu_ms": 0.6996,
+      "speedup": 1.278
+    },
+    {
+      "case": "A_palu_own_MHA_setting(control)",
+      "prompt_len": 16384,
+      "footprint": 0.5,
+      "base_ms": 1.3283,
+      "palu_ms": 1.0681,
+      "speedup": 1.244
+    }
+  ]
+}
