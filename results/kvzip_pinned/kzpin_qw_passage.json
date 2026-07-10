@@ -1,0 +1,10 @@
+{
+  "kvzippin_kr20": {
+    "passage_retrieval_en": {
+      "mean": 97.0,
+      "n": 200,
+      "std": 17.059,
+      "ci95": 2.364
+    }
+  }
+}
