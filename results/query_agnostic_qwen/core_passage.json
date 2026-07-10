@@ -1,0 +1,42 @@
+{
+  "full": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 98.25,
+      "n": 200,
+      "std": 12.627,
+      "ci95": 1.75
+    }
+  },
+  "pca_kr20": {
+    "passage_retrieval_en": {
+      "mean": 37.83,
+      "n": 200,
+      "std": 48.382,
+      "ci95": 6.705
+    }
+  },
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 79.83,
+      "n": 200,
+      "std": 39.986,
+      "ci95": 5.542
+    }
+  },
+  "adakv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 78.33,
+      "n": 200,
+      "std": 41.062,
+      "ci95": 5.691
+    }
+  }
+}

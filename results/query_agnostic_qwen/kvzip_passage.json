@@ -1,0 +1,10 @@
+{
+  "kvzip_kr20": {
+    "passage_retrieval_en": {
+      "mean": 97.83,
+      "n": 200,
+      "std": 14.173,
+      "ci95": 1.964
+    }
+  }
+}
