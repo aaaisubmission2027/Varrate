@@ -49,6 +49,11 @@ def make_press(spec):
         kr = float(p[1]); pr = AdaKVPress(press=SnapKVPress()); pr.compression_ratio = 1 - kr; return pr, f"adakv_kr{int(kr*100)}"
     if name == "expectedattn":                                       # Expected Attention (arXiv 2510.00636): QUERY-AGNOSTIC, closed-form future-query attention
         kr = float(p[1]); return ExpectedAttentionPress(compression_ratio=1 - kr), f"expectedattn_kr{int(kr*100)}"
+    if name == "kvzippin":                                           # FAIR query-aware control: KVzip + SnapKV's pinned tail window (see kvzip_pin_press.py)
+        from kvzip_pin_press import KVzipPinPress
+        kr = float(p[1]); w = int(p[2]) if len(p) > 2 else 64
+        return KVzipPinPress(compression_ratio=1 - kr, window=w), f"kvzippin_kr{int(kr*100)}"
+
     if name == "kvzip":                                              # KVzip (NeurIPS 2025 Oral): QUERY-AGNOSTIC eviction scored by context reconstruction
         kr = float(p[1]); return KVzipPress(compression_ratio=1 - kr), f"kvzip_kr{int(kr*100)}"
     if name == "kivi":                                               # KIVI-style quant (per-channel keys, per-token values); k[:v] bits
