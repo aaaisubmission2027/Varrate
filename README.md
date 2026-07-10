@@ -25,7 +25,11 @@ memory it **Pareto-dominates both** selection and flat-rate coding, on two model
 ## Reproduce
 1. Clone [KVPress](https://github.com/NVIDIA/kvpress), `pip install -e .`, and place `src/*.py` in `kvpress/evaluation/`.
 2. Register `pca45` / `varrate` presses in the runner (`make_press` in `router_run.py`).
-3. Calibrate the basis: `python calibrate_pca.py` → `pca_bases_<model>.pt` (git-ignored, >100 MB — regenerate).
+3. Calibrate the bases: `BASES_DIR=<your writable dir> bash scripts/calibrate.sh` → `pca_bases_{llama31,qwen,mistral}.pt`
+   (git-ignored, >100 MB each — regenerate; add `v1`/`v2` for the §6 robustness variants). Output dir is overridable, so
+   no machine-specific path is required. Then set `PCA_BASES=$BASES_DIR/pca_bases_<model>.pt` for the runners.
+   Note: regenerated bases are not bit-identical to the paper's (fp16 + HF-snapshot differences → within the §6
+   calibration band); use one basis consistently per experiment. Raw `calibrate_pca.py` still works for a single model.
 4. Run the experiments via the SLURM scripts in `scripts/` (main tables, ablations, robustness, Qwen).
 
 ## Models
