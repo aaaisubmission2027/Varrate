@@ -160,19 +160,28 @@ allocation removed.
 to 30.50**, losing two-thirds of its multi-document QA score. Spending the same budget by salience
 recovers almost all of it.
 
-## Slide 13 — Ablation -- reusing a document  ·  *1:45*
+## Slide 13 — Ablation -- reusing a document  ·  *2:00*
 
 ⭐⭐ **THE HEADLINE RESULT. Slow down. This is why the paper exists.**
 
-**Setup:** compress the document **once**, then ask questions that were never in the prompt. The signal
-goes stale -- exactly the crack from slide 8.
+**FIRST -- mark the switch from every previous slide. Do NOT blur this:**
+"Everything up to now was **query-aware**: the question is appended to the document *before* compression,
+so the importance signal is **fresh**. That's the standard benchmark protocol, and every baseline gets it
+too. **Now I change exactly one thing** -- I compress the document **once, before any question exists**,
+which is the real reuse setting, so the same signal is now **stale**."
 
-**The control matters -- say it:** the *uncompressed* model barely moves (+0.08, +0.55). So whatever
-happens next is caused by **the compression**, not by the change of prompt.
+⚠️ **NEVER say 'we compress once AND append the question.'** They contradict each other: appending a
+question means you compressed *for that question* -- per-query, not once. If he hears it, the reuse story
+falls apart in that head. Query-aware = per-query = Table 1 (slide 11). Query-agnostic = compress-once-
+and-reuse = this slide. Two different experiments.
+
+**The control matters -- say it:** with the question withheld, the *uncompressed* model barely moves
+(+0.08, +0.55). So whatever happens next is caused by **the compression**, not by the change of prompt.
 
 **The collapse:**
 - SnapKV **-12.96 / -14.66**, Ada-KV **-11.01 / -15.28**
 - Expected Attention -- which was *built* to be query-agnostic -- collapses hardest of all: **-21.68**
+  (its guess at the future query is itself learned from a prefill that normally holds the question).
 
 **Us:** **-3.53 / -5.50.** Three to four times less.
 
@@ -289,6 +298,22 @@ unchanged (99.5 / 31.3 / 30.4 vs 99.5 / 32.0 / 30.4) at **9% of the cache**.
 Mistral-7B: uniform rank collapses on retrieval (29.1 at a 15% budget) while VarRate holds **73.6**,
 within two points of the uncompressed 75.6.
 
+### Q10. "Wait -- don't you append the question to the document? Then how is it 'compressed once'?" ⭐
+Two different experiments. **Main accuracy (Table 1) is query-aware:** the question is appended before
+compression (`router_run.py:64`), so the signal is fresh -- the standard benchmark protocol, identical
+for every baseline. **The reuse result (Sec 4.3) is query-agnostic** (`QUERY_AWARE=0`): the question is
+withheld, the signal is stale -- the genuine compress-once-and-reuse setting. Appending a question =
+compressing *for* that question = per-query; that is not "once." The reuse experiment is the one where we
+don't, and it is the one that carries the paper. **Never conflate the two out loud.**
+
+### Q11. "At serving time, when a new query arrives, what actually runs?"
+You append the query to the **already-compressed document cache** and run a forward pass over **only the
+query tokens** -- they attend back to the compressed document; the document is **not** re-read or
+re-compressed. Then you decode the answer autoregressively from that same cache. That is the whole point
+of reuse: prefilling a long document is the expensive part, and it is paid **once** and amortized across
+many queries. (Contrast KVzip, which re-encodes the entire document through the model to compress it:
++372%.) Note it is the **cache** that is compressed, never the model -- the weights are frozen throughout.
+
 ---
 
 # Timing
@@ -307,11 +332,11 @@ within two points of the uncompressed 75.6.
 | 10 | How we tested it | 0:40 | 9:40 |
 | 11 | Results -- accuracy | 1:30 | 11:10 |
 | 12 | Ablation -- allocation | 1:00 | 12:10 |
-| 13 | Ablation -- reusing a document | 1:45 | 13:55 |
-| 14 | Cost | 1:20 | 15:15 |
-| 15 | Ablation -- which part works | 1:00 | 16:15 |
-| 16 | Takeaway | 0:50 | 17:05 |
-| 17 | Questions | 0:15 | 17:20 |
+| 13 | Ablation -- reusing a document | 2:00 | 14:10 |
+| 14 | Cost | 1:20 | 15:30 |
+| 15 | Ablation -- which part works | 1:00 | 16:30 |
+| 16 | Takeaway | 0:50 | 17:20 |
+| 17 | Questions | 0:15 | 17:35 |
 
 **Total: ~17.5 min of speaking** in a 20-minute slot. That is deliberate -- an advisor interrupts.
 
