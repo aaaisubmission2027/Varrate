@@ -117,4 +117,10 @@ for idx in range(len(df)):
 import numpy as np
 for m in ["full", "flat", "mass", "oracle"]:
     a = np.array(R[m]); print(f"  {m:7s} = {a.mean():.1f} ±{1.96*a.std()/max(1,len(a))**0.5:.1f} (n={len(a)})")
+import json
+os.makedirs("/path/to/team_workdir/KV_compression/results/oracle", exist_ok=True)
+json.dump({m: {"passage_retrieval_en": {"mean": round(float(np.array(R[m]).mean()), 2),
+    "n": len(R[m]), "ci95": round(float(1.96*np.array(R[m]).std()/max(1,len(R[m]))**0.5), 3)}} for m in R},
+    open("/path/to/team_workdir/KV_compression/results/oracle/oracle_passage.json", "w"), indent=2)
+print("SAVED oracle_passage.json", flush=True)
 print("ORACLE_DONE", flush=True)

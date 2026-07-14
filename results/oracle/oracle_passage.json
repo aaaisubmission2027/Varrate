@@ -1,0 +1,30 @@
+{
+  "full": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 100,
+      "ci95": 0.0
+    }
+  },
+  "flat": {
+    "passage_retrieval_en": {
+      "mean": 93.0,
+      "n": 100,
+      "ci95": 5.001
+    }
+  },
+  "mass": {
+    "passage_retrieval_en": {
+      "mean": 99.0,
+      "n": 100,
+      "ci95": 1.95
+    }
+  },
+  "oracle": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 100,
+      "ci95": 0.0
+    }
+  }
+}

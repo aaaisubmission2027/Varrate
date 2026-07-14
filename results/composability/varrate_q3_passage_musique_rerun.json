@@ -1,0 +1,16 @@
+{
+  "varrate_q3_kr20": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "musique": {
+      "mean": 30.91,
+      "n": 200,
+      "std": 42.109,
+      "ci95": 5.836
+    }
+  }
+}
