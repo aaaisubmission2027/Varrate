@@ -40,7 +40,7 @@ plt.rcParams.update({
     "xtick.direction": "out", "ytick.direction": "out",
     "pdf.fonttype": 42,
 })
-fig, ax = plt.subplots(figsize=(3.3, 2.5))
+fig, ax = plt.subplots(figsize=(3.3, 1.9))
 ax.grid(axis="y", lw=0.4, color="#EEEEEE", zorder=0)
 ax.axhline(FULL, ls=(0, (3.5, 2.5)), lw=0.9, color="#777777", zorder=1)
 ax.text(1.95, FULL + 0.6, "uncompressed", fontsize=6.4, color="#777777", va="bottom")
@@ -54,7 +54,7 @@ for name, x, y, kind in PTS:
     else:
         ax.scatter(x, y, s=26, marker="o", color=BASE, zorder=4, ec="white", lw=0.5)
 
-ax.text(129, 56.4, "8× cheaper,  −1.9 pts", fontsize=6.4, color="#555555", ha="center")
+ax.text(129, 56.0, "8× cheaper,  −1.9 pts", fontsize=6.4, color="#555555", ha="center")
 
 LAB = {
     "KVzip":               ( 0, -11, "center", "top"),
@@ -62,7 +62,7 @@ LAB = {
     "flat (uniform rank)": ( 8,   1, "left",   "center"),
     "Ada-KV":              ( 8,   1, "left",   "center"),
     "SnapKV":              ( 6,  -8, "left",   "top"),
-    "Expected Attn.":      ( 0, -10, "center", "top"),
+    "Expected Attn.":      ( 8,   0, "left",   "center"),
 }
 for name, x, y, kind in PTS:
     dx, dy, ha, va = LAB[name]
@@ -73,12 +73,12 @@ for name, x, y, kind in PTS:
 
 ax.set_xscale("log")
 ax.set_xlim(1.7, 700)
-ax.set_ylim(24.5, 62.5)
+ax.set_ylim(27.5, 62.5)
 ax.set_xlabel("Prefill overhead (%)")
 ax.set_ylabel("Query-agnostic accuracy")
 ax.set_xticks([2, 5, 10, 25, 50, 100, 400])
 ax.set_xticklabels(["2", "5", "10", "25", "50", "100", "400"])
-ax.set_yticks([25, 30, 35, 40, 45, 50, 55, 60])
+ax.set_yticks([30, 35, 40, 45, 50, 55, 60])
 ax.set_axisbelow(True)
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
