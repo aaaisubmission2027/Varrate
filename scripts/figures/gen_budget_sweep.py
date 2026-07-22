@@ -8,8 +8,10 @@ Data provenance (do not retype these by hand):
 
 Built at final physical size (7.0in = \textwidth) so \includegraphics does not rescale it and
 shrink the type. Nimbus Sans (Helvetica metrics) to match the drawio figures; no mathtext (leaks DejaVu).
-The legend is a shared figure-level legend BELOW the panels: inside the axes it collided with Palu's
-climb in the GovReport panel, and no panel has a free region large enough for a 4-entry legend.
+The legend is a shared figure-level legend to the RIGHT of the panels, in a reserved right margin
+outside the axes: this avoids the in-axes collision with Palu's climb in the GovReport panel while
+letting the three panels use the full figure height (total height 1.5in vs 1.95in for the below-legend
+layout, saving vertical space in the paper).
 """
 import os
 import matplotlib
@@ -38,7 +40,7 @@ plt.rcParams.update({
     "xtick.major.size": 2.5, "ytick.major.size": 2.5,
     "pdf.fonttype": 42,
 })
-fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.95))
+fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.5))
 
 for ax, (title, vr, palu, flat, full, ylim, yticks) in zip(axes, PANELS):
     ax.axvspan(15, 25, color=BAND, zorder=0, lw=0)     # VarRate's operating regime (keep 15-25%)
@@ -66,11 +68,11 @@ handles = [
     Line2D([], [], color=FLAT, marker="s", lw=1.1, ms=3.6, label="flat (uniform rank)"),
     Line2D([], [], color=FULL, ls=(0, (4, 2.5)), lw=0.9, label="Full (uncompressed)"),
 ]
-fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=7,
-           bbox_to_anchor=(0.5, -0.015), columnspacing=1.9, handlelength=2.1, handletextpad=0.5)
+fig.legend(handles=handles, loc="center left", ncol=1, frameon=False, fontsize=7,
+           bbox_to_anchor=(0.805, 0.5), labelspacing=0.95, handlelength=2.1, handletextpad=0.5)
 
 fig.tight_layout(pad=0.35)
-fig.subplots_adjust(bottom=0.35)                        # room for the legend; total height stays 1.95in
+fig.subplots_adjust(right=0.80, bottom=0.26, top=0.88, wspace=0.28)   # reserve right margin for the side legend
 fig.savefig(f"{OUT}/fig4.pdf")
 fig.savefig(f"{OUT}/fig4_preview.png", dpi=220)
 print(f"wrote {OUT}/fig4.pdf  (paper Figure 3: budget sweep vs Palu)")
