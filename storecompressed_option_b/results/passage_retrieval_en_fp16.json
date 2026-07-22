@@ -1,0 +1,10 @@
+{
+  "varrate_fp16_store": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    }
+  }
+}

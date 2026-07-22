@@ -1,0 +1,10 @@
+{
+  "varrate_fp32_inplace": {
+    "gov_report": {
+      "mean": 30.45,
+      "n": 200,
+      "std": 4.962,
+      "ci95": 0.688
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "varrate_fp32_inplace": {
+    "musique": {
+      "mean": 31.97,
+      "n": 200,
+      "std": 42.765,
+      "ci95": 5.927
+    }
+  }
+}

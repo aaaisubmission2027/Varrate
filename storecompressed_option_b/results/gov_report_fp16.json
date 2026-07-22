@@ -1,0 +1,10 @@
+{
+  "varrate_fp16_store": {
+    "gov_report": {
+      "mean": 30.42,
+      "n": 200,
+      "std": 4.683,
+      "ci95": 0.649
+    }
+  }
+}
