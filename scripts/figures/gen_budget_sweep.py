@@ -46,10 +46,10 @@ for ax, (title, vr, palu, flat, full, ylim, yticks) in zip(axes, PANELS):
     ax.axvspan(15, 25, color=BAND, zorder=0, lw=0)     # VarRate's operating regime (keep 15-25%)
     ax.grid(axis="y", lw=0.35, color=GRID, zorder=1)
     ax.set_axisbelow(True)
-    ax.axhline(full, ls=(0, (4, 2.5)), lw=0.9, color=FULL, zorder=2)
-    ax.plot(X, flat, "-s", color=FLAT, lw=1.1, ms=3.6, zorder=3)
-    ax.plot(X, palu, "-^", color=PALU, lw=1.1, ms=3.8, zorder=4)
-    ax.plot(X, vr,   "-o", color=OURS, lw=1.5, ms=4.0, zorder=5)
+    ax.axhline(full, ls=(0, (4, 2.5)), lw=0.7, color=FULL, zorder=2)
+    ax.plot(X, flat, "-s", color=FLAT, lw=0.8, ms=3.0, zorder=3)
+    ax.plot(X, palu, "-^", color=PALU, lw=0.8, ms=3.2, zorder=4)
+    ax.plot(X, vr,   "-o", color=OURS, lw=1.1, ms=3.4, zorder=5)
     ax.set_xlim(16, 74)
     ax.set_ylim(*ylim)
     ax.set_xticks(X)
@@ -63,10 +63,10 @@ axes[0].set_ylabel("score")
 axes[0].text(20.5, 34, "our regime", fontsize=5.5, color=OURS, ha="center", va="center", rotation=90)  # vertical: fits the narrow keep-15-25% band
 
 handles = [
-    Line2D([], [], color=OURS, marker="o", lw=1.5, ms=4.0, label="VarRate (ours)"),
-    Line2D([], [], color=PALU, marker="^", lw=1.1, ms=3.8, label="Palu"),
-    Line2D([], [], color=FLAT, marker="s", lw=1.1, ms=3.6, label="flat (uniform rank)"),
-    Line2D([], [], color=FULL, ls=(0, (4, 2.5)), lw=0.9, label="Full (uncompressed)"),
+    Line2D([], [], color=OURS, marker="o", lw=1.1, ms=3.4, label="VarRate (ours)"),
+    Line2D([], [], color=PALU, marker="^", lw=0.8, ms=3.2, label="Palu"),
+    Line2D([], [], color=FLAT, marker="s", lw=0.8, ms=3.0, label="flat (uniform rank)"),
+    Line2D([], [], color=FULL, ls=(0, (4, 2.5)), lw=0.7, label="Full (uncompressed)"),
 ]
 fig.legend(handles=handles, loc="center left", ncol=1, frameon=False, fontsize=7,
            bbox_to_anchor=(0.805, 0.5), labelspacing=0.95, handlelength=2.1, handletextpad=0.5)
