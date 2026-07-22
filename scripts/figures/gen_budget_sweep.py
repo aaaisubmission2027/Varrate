@@ -60,7 +60,7 @@ for ax, (title, vr, palu, flat, full, ylim, yticks) in zip(axes, PANELS):
         ax.spines[sp].set_visible(False)
 
 axes[0].set_ylabel("score")
-axes[0].text(20.3, 30, "our\nregime", fontsize=6, color=OURS, ha="center", va="center", linespacing=1.15)
+axes[0].text(20.5, 34, "our regime", fontsize=5.5, color=OURS, ha="center", va="center", rotation=90)  # vertical: fits the narrow keep-15-25% band
 
 handles = [
     Line2D([], [], color=OURS, marker="o", lw=1.5, ms=4.0, label="VarRate (ours)"),
