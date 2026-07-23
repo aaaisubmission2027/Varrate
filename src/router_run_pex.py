@@ -70,7 +70,15 @@ def make_press(spec):
         kr = float(p[1]); return PCAPress(PCA_BASES, target_kr=kr), f"pca_kr{int(kr*100)}"
     if name == "varrate":
         kr = float(p[1]); sig = p[2] if len(p) > 2 else "mass"; al = p[3] if len(p) > 3 else "waterfill"
+        # GUARD (ctrl audit #5): VarRatePress silently maps unknown signals to "mass" (the real method) and
+        # unknown allocs to "waterfill" -- a typo'd control would silently run the method under the control's
+        # tag and be vacuous. Fail loudly instead.
+        assert sig in ("mass", "random", "shuffle", "position"), f"unknown varrate signal {sig!r} in {spec!r}"
+        assert al in ("waterfill", "fixed"), f"unknown varrate alloc {al!r} in {spec!r}"
         suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
+        if sig in ("shuffle", "position"):                          # negative controls live in their own subclass
+            from varrate_control_press import VarRateControlPress   # lazy: only control jobs need the module present
+            return VarRateControlPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
         return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
     if name == "router":
         kr = float(p[1]); fr = float(p[2]); inv = len(p) > 3 and p[3] == "inv"
