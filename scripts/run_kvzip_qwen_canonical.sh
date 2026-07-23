@@ -32,21 +32,24 @@ export LONGBENCH_REV=2e9ade51ebf45d98942056c0716234f9d5d257d5   # canonical snap
 
 REPO=/path/to/team_workdir/KV_compression
 EVAL=/path/to/team_workdir/baselines/kvpress/evaluation           # canonical kvpress (issue #3)
-cp "$REPO/src/router_run_pex.py" "$EVAL/router_run_pex.py" # the pinned/fixed runner
+PEX="router_run_pex_${SLURM_JOB_ID:-$$}.py"                 # unique per-job copy (note #3: concurrency-safe)
+cp "$REPO/src/router_run_pex.py" "$EVAL/$PEX"              # the pinned/fixed runner
+trap 'rm -f "$EVAL/$PEX"' EXIT                             # always clean up the per-job copy
 cd "$EVAL"
 OUT=/path/to/team_workdir/kvpress_results/kvzip_pex_qwen
 
 echo "=== SMOKE (2%): dataset/basis/runner sanity ==="
 QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en" RUN_CONFIGS="varrate:0.20,kvzip:0.20" \
-  RUN_FRACTION=0.02 RUN_DUMP_PEX=1 python router_run_pex.py "${OUT}/smoke" || { echo "SMOKE_FAILED"; exit 1; }
+  RUN_FRACTION=0.02 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/smoke" || { echo "SMOKE_FAILED"; exit 1; }
+rm -rf "${OUT}/smoke"                                       # note #2: discard the 2% smoke output
 
 echo "=== AGNOSTIC (decisive; ACID TEST -> [kvzip_kr20] qasper must be 44.11; +kvzippin = check #5) ==="
 QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en musique qasper" \
   RUN_CONFIGS="pca:0.20,snapkv:0.20,adakv:0.20,varrate:0.20,kvzip:0.20,kvzippin:0.20" \
-  RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python router_run_pex.py "${OUT}/agnostic"
+  RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/agnostic"
 
 echo "=== AWARE (KVzip gets SnapKV's 64-token pin) ==="
 QUERY_AWARE=1 RUN_TASKS="passage_retrieval_en musique qasper" \
   RUN_CONFIGS="snapkv:0.20,varrate:0.20,kvzippin:0.20" \
-  RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python router_run_pex.py "${OUT}/aware"
+  RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/aware"
 echo "KVZIP_QW_CANONICAL_DONE"

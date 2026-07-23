@@ -85,12 +85,13 @@ def main():
     # The PER-CELL result above (typically 3 ties + 1 loss) is the honest headline. The pooled
     # number below is a STRATIFIED bootstrap, reported only as a secondary summary -- it is
     # dominated by whichever single cell is non-tie, so it must NOT be framed as an overall verdict.
-    if len(cell_vk) == len(CELLS):
+    if cell_vk:   # NOTE #1 FIX -- pool over WHATEVER cells are present (stratified over them); supports incremental runs
         print("\n" + "-" * 96)
         alld = [x for c in cell_vk for x in c]; m = sum(alld) / len(alld)
         lo, hi = stratified_bootstrap_ci(cell_vk, 20000, random.Random(0))
         v = "TIE (n.s.)" if lo <= 0 <= hi else ("VarRate sig. BETTER" if lo > 0 else "VarRate sig. WORSE")
-        print(f"    POOLED (STRATIFIED, all {len(CELLS)} cells, n={len(alld)})  "
+        partial = "" if len(cell_vk) == len(CELLS) else f"/{len(CELLS)} -- PARTIAL"
+        print(f"    POOLED (STRATIFIED, {len(cell_vk)} cell{'s' if len(cell_vk) != 1 else ''}{partial}, n={len(alld)})  "
               f"meanΔ={m:+6.2f}  95%CI[{lo:+6.2f},{hi:+6.2f}]  -> {v}")
         print("    NOTE: pool is dominated by the single non-tie cell; the honest headline is the")
         print("          per-cell result above (e.g. 3 ties + 1 loss), NOT this pooled number.")
