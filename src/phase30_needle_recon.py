@@ -30,7 +30,7 @@ def refs(x):
     rm = R[nn].mean(1); ism = torch.zeros(n, dtype=torch.bool, device=x.device); ism[rp] = True
     return rm, ism
 
-snap = sorted(glob.glob('/path/to/team_workdir/hf_cache/hub/datasets--Xnhyacinth--LongBench/snapshots/*'))[-1]
+snap = '/path/to/team_workdir/hf_cache/hub/datasets--Xnhyacinth--LongBench/snapshots/2e9ade51ebf45d98942056c0716234f9d5d257d5'   # pinned Table-1/2 snapshot (was newest-in-cache glob)
 df = pd.read_parquet(glob.glob(f'{snap}/passage_retrieval_en/*.parquet')[0]).sample(frac=0.25, random_state=42).reset_index(drop=True)
 
 ansK, nonK, ansV, nonV, pct = [], [], [], [], []

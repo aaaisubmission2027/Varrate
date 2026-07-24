@@ -26,7 +26,9 @@ print("loading pipeline (once)...", flush=True)
 pipe = pipeline("kv-press-text-generation", model=MODEL, model_kwargs={}, trust_remote_code=True, device_map="auto")
 pipe.model.eval(); print("pipeline loaded", flush=True)
 hub = os.path.join(os.environ.get("HF_HOME", "/path/to/team_workdir/hf_cache"), "hub")
-snap = sorted(glob.glob(f"{hub}/datasets--Xnhyacinth--LongBench/snapshots/*"))[-1]
+LONGBENCH_REV = os.environ.get("LONGBENCH_REV", "2e9ade51ebf45d98942056c0716234f9d5d257d5")   # pinned Table-1/2 snapshot (drift guard; SETUP_CANONICAL.md)
+snap = f"{hub}/datasets--Xnhyacinth--LongBench/snapshots/{LONGBENCH_REV}"
+assert os.path.isdir(snap), f"canonical LongBench snapshot {LONGBENCH_REV} not found under {hub}"
 
 def make_press(spec):
     p = spec.split(":"); name = p[0]

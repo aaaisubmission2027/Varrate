@@ -86,7 +86,7 @@ def generate(cache, qids):
     CAP[0] = True
     return tok.decode(torch.stack(g), skip_special_tokens=True)
 
-snap = sorted(glob.glob('/path/to/team_workdir/hf_cache/hub/datasets--Xnhyacinth--LongBench/snapshots/*'))[-1]
+snap = '/path/to/team_workdir/hf_cache/hub/datasets--Xnhyacinth--LongBench/snapshots/2e9ade51ebf45d98942056c0716234f9d5d257d5'   # pinned Table-1/2 snapshot (was newest-in-cache glob)
 df = pd.read_parquet(glob.glob(f'{snap}/passage_retrieval_en/*.parquet')[0]).sample(frac=0.5, random_state=42).reset_index(drop=True)
 R = {"full": [], "flat": [], "mass": [], "oracle": []}; done = 0
 for idx in range(len(df)):

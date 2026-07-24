@@ -24,7 +24,9 @@ for l in range(NL):
     hooks += [sa.k_proj.register_forward_hook(mk("k", l)), sa.v_proj.register_forward_hook(mk("v", l))]
 
 hub = os.path.join(os.environ.get("HF_HOME", "/path/to/team_workdir/hf_cache"), "hub")
-snap = sorted(glob.glob(f"{hub}/datasets--Xnhyacinth--LongBench/snapshots/*"))[-1]
+LONGBENCH_REV = os.environ.get("LONGBENCH_REV", "2e9ade51ebf45d98942056c0716234f9d5d257d5")   # pinned Table-1/2 snapshot (drift guard; SETUP_CANONICAL.md)
+snap = f"{hub}/datasets--Xnhyacinth--LongBench/snapshots/{LONGBENCH_REV}"
+assert os.path.isdir(snap), f"canonical LongBench snapshot {LONGBENCH_REV} not found under {hub}"
 ctxs = []
 for t in ["narrativeqa", "gov_report", "hotpotqa", "trec", "multi_news"]:        # diverse: QA + summ + few-shot
     df = load_dataset("parquet", data_files=glob.glob(f"{snap}/{t}/*.parquet"), split="train").to_pandas()
