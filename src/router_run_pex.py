@@ -82,15 +82,21 @@ def make_press(spec):
         # DROPPED and the default config ran under the DEFAULT tag (silent tag collision). Reject anything
         # unrecognized instead. (R<N> rank-cap grammar exists in that runner but VarRateRankPress is not
         # ported yet -- it fails loudly here until the rank-cap ablation is re-gated.)
-        rmin, stride = 16, 16
+        rmin, stride, R = 16, 16, None
         for x in p[4:]:
             if x.startswith("rmin") and x[4:].isdigit(): rmin = int(x[4:])
             elif x.startswith("s") and x[1:].isdigit():  stride = int(x[1:])
-            else: raise AssertionError(f"unknown varrate field {x!r} in {spec!r} (supported: rmin<N>, s<N>)")
+            elif x.startswith("R") and x[1:].isdigit():  R = int(x[1:])          # basis-rank cap ablation (audit R2a)
+            else: raise AssertionError(f"unknown varrate field {x!r} in {spec!r} (supported: rmin<N>, s<N>, R<N>)")
         suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
         suff += "" if rmin == 16 else f"_rmin{rmin}"
         suff += "" if stride == 16 else f"_s{stride}"
+        suff += "" if R is None else f"_R{R}"
         tag = f"varrate{suff}_kr{int(kr*100)}"
+        if R is not None:                                           # rank-cap ablation lives in its own subclass (takes precedence)
+            assert sig in ("mass", "random"), f"R-cap ablation supports mass/random only, got {sig!r} in {spec!r}"
+            from varrate_rank_press import VarRateRankPress         # lazy: only rank-cap jobs need the module present
+            return VarRateRankPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride, maxrank=R), tag
         if sig in ("shuffle", "position"):                          # negative controls live in their own subclass
             from varrate_control_press import VarRateControlPress   # lazy: only control jobs need the module present
             return VarRateControlPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride), tag

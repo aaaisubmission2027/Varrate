@@ -6,7 +6,7 @@ from datasets import load_dataset
 from pca_press import _refs
 
 MODEL = os.environ.get("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
-STRIDE = 16; KNN = 4; MAXRANK = 1024; MAXLEN = 6000
+STRIDE = 16; KNN = 4; MAXRANK = int(os.environ.get("CALIB_MAXRANK", "1024")); MAXLEN = 6000   # R-cap ablation needs CALIB_MAXRANK=2048 for the no-cap arm (audit R1: was hardcoded 1024, silently degrading R=2048->R=1024)
 OUT = os.environ.get("CALIB_OUT", "/path/to/team_workdir/pca_bases_llama31.pt")
 tok = AutoTokenizer.from_pretrained(MODEL)
 model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16).eval().cuda()
