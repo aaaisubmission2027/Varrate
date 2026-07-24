@@ -26,6 +26,7 @@ CONFIGS = os.environ.get("RUN_CONFIGS", "full,snapkv:0.45,pca:0.45,router:0.45:0
 FRACTION = float(os.environ.get("RUN_FRACTION", "1.0"))
 QUERY_AWARE = os.environ.get("QUERY_AWARE", "1") == "1"
 DUMP_PEX = os.environ.get("RUN_DUMP_PEX", "0") == "1"                            # <-- only addition vs code/router_run.py
+LOG_RANKS = os.environ.get("RUN_LOG_RANKS", "0") == "1"                          # opt-in: dump per-token rank/salience trace per (tag, task)
 os.makedirs(OUTDIR, exist_ok=True)
 
 print("loading pipeline (once)...", flush=True)
@@ -75,14 +76,31 @@ def make_press(spec):
         # ablation's tag and be vacuous. Fail loudly instead; route ablation signals to their guarded subclass.
         assert sig in ("mass", "random", "fisher", "shuffle", "position"), f"unknown varrate signal {sig!r} in {spec!r}"
         assert al in ("waterfill", "fixed"), f"unknown varrate alloc {al!r} in {spec!r}"
+        # Optional fields p[4:] -- rmin<N> (floor override) and s<N> (stride override), same grammar and tag
+        # suffixes as the ablation branch src/router_run.py:52-57 so canonical reruns are tag-compatible with that
+        # logs. GUARD (floor audit #3a): the old parser read only p[2]/p[3], so `...:rmin0` was silently
+        # DROPPED and the default config ran under the DEFAULT tag (silent tag collision). Reject anything
+        # unrecognized instead. (R<N> rank-cap grammar exists in that runner but VarRateRankPress is not
+        # ported yet -- it fails loudly here until the rank-cap ablation is re-gated.)
+        rmin, stride = 16, 16
+        for x in p[4:]:
+            if x.startswith("rmin") and x[4:].isdigit(): rmin = int(x[4:])
+            elif x.startswith("s") and x[1:].isdigit():  stride = int(x[1:])
+            else: raise AssertionError(f"unknown varrate field {x!r} in {spec!r} (supported: rmin<N>, s<N>)")
         suff = "" if (sig == "mass" and al == "waterfill") else f"_{sig}_{al}"
+        suff += "" if rmin == 16 else f"_rmin{rmin}"
+        suff += "" if stride == 16 else f"_s{stride}"
+        tag = f"varrate{suff}_kr{int(kr*100)}"
         if sig in ("shuffle", "position"):                          # negative controls live in their own subclass
             from varrate_control_press import VarRateControlPress   # lazy: only control jobs need the module present
-            return VarRateControlPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
+            return VarRateControlPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride), tag
         if sig == "fisher":                                         # 2nd-order signal ablation lives in its own subclass
             from varrate_fisher_press import VarRateFisherPress     # lazy: only sigalloc jobs need the module present
-            return VarRateFisherPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
-        return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al), f"varrate{suff}_kr{int(kr*100)}"
+            return VarRateFisherPress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride), tag
+        if LOG_RANKS:                                               # floor-ablation evidence pipeline (rank/salience traces)
+            from varrate_trace_press import VarRateTracePress       # lazy: only trace jobs need the module present
+            return VarRateTracePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride), tag
+        return VarRatePress(PCA_BASES, target_kr=kr, signal=sig, alloc=al, rmin=rmin, stride=stride), tag
     if name == "router":
         kr = float(p[1]); fr = float(p[2]); inv = len(p) > 3 and p[3] == "inv"
         pr = RouterPress(RT_BASES); pr.target_kr = kr; pr.diffuse_frac = fr; pr.invert = inv; pr.compression_ratio = 1 - kr
@@ -117,5 +135,7 @@ for task in TASKS:
         if DUMP_PEX:                                                             # persist the per-example vector for paired-over-examples bootstrap
             json.dump({"tag": tag, "task": task, "n": n, "mean": score, "fp": fp, "query_aware": QUERY_AWARE, "pex": pex},
                       open(f"{OUTDIR}/pex_{tag}_{task}.json", "w"))
+        if LOG_RANKS and getattr(press, "_rank_log", None):                      # persist the per-token rank/salience trace (floor-ablation evidence)
+            torch.save(press._rank_log, f"{OUTDIR}/rank_log_{tag}_{task}.pt"); press._rank_log = []
         torch.cuda.empty_cache()
 print("RUN_DONE", flush=True)
