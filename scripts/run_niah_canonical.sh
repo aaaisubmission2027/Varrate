@@ -24,7 +24,7 @@
 # OOM; R4/R6 self-describing results.json; R5 digit-run metric; R7 dumps on; S3 smoke gate + basis guard;
 # S4 canonical env; S7 KIVI re-included as a slice; C2 seed2 slice quantifies needle-set variability.
 #
-# ***ACID TEST*** (basis-independent slices must reproduce that controlled log exactly):
+# ***ACID TEST*** (LLAMA slices; basis-independent arms must reproduce the controlled log exactly):
 #     full slice:   16K/32K/64K/128K = 98.7 / 100.0 / 98.7 / 98.7
 #     snapkv slice: 16K/32K/64K/128K = 100.0 / 66.7 / 48.0 / 100.0
 # VarRate (that basis: 100/100/92.0/100) is informative -- the canonical basis may shift the 64K cell.
@@ -33,10 +33,22 @@ source /path/to/team_workdir/miniconda3/etc/profile.d/conda.sh
 conda activate pytorch_fresh
 export HF_HOME=/path/to/team_workdir/hf_cache HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export MODEL_NAME="meta-llama/Llama-3.1-8B-Instruct"
-export PCA_BASES=/path/to/team_workdir/pca_bases_llama31.pt        # canonical basis (runner asserts it exists)
+# NIAH_PHASE_MODEL selects the model + its canonical basis + its output root (default llama, so every
+# previously-submitted slice and the existing niah_canonical/ dirs keep working unchanged).
+case "${NIAH_PHASE_MODEL:-llama}" in
+  llama) export MODEL_NAME="meta-llama/Llama-3.1-8B-Instruct"
+         export PCA_BASES=/path/to/team_workdir/pca_bases_llama31.pt
+         ROOT=niah_canonical ;;
+  qwen)  export MODEL_NAME="Qwen/Qwen2.5-7B-Instruct"       # F2: cross-model replication of the 64K dip
+         export PCA_BASES=/path/to/team_workdir/pca_bases_qwen.pt  # canonical -- never recalibrate
+         ROOT=niah_canonical_qwen ;;
+  *) echo "NIAH_PHASE_MODEL must be llama|qwen, got ${NIAH_PHASE_MODEL}"; exit 1 ;;
+esac
 export NIAH_MAXMEM="10,10"                                  # ONE 2-way shard for ALL lengths (128K needs it;
-                                                            # that shard-check proved sharding is accuracy-neutral)
+                                                            # the shard-check proved sharding is accuracy-neutral).
+                                                            # Qwen's full KV @128K is 7.5GB vs Llama's 17.2GB
+                                                            # (28 layers x 4 kv-heads vs 32 x 8), so if the shard
+                                                            # fits Llama it comfortably fits Qwen.
 [ -f "$PCA_BASES" ] || { echo "MISSING canonical basis $PCA_BASES"; exit 1; }
 
 CFG="${NIAH_PHASE_CONFIGS:-full,snapkv:0.20,kivi:2,varrate:0.20}"
@@ -52,7 +64,7 @@ NR="niah_run_${SLURM_JOB_ID:-$$}.py"                         # unique per-job ru
 cp "$REPO/src/niah_run.py" "$EVAL/$NR"
 trap 'rm -f "$EVAL/$NR"' EXIT                                # always clean up the per-job runner copy
 cd "$EVAL"
-OUT="/path/to/team_workdir/kvpress_results/niah_canonical/${SUB}"
+OUT="/path/to/team_workdir/kvpress_results/${ROOT}/${SUB}"          # ROOT is per-model (see NIAH_PHASE_MODEL above)
 
 echo "=== SMOKE (STRICT): one 128K prefill for '$SMOKECFG' on the 2-GPU shard -- OOM crashes HERE ==="
 NIAH_LENS="131072" NIAH_DEPTHS="50" NIAH_VARIANTS=1 RUN_CONFIGS="$SMOKECFG" NIAH_SEED="$SEED" \

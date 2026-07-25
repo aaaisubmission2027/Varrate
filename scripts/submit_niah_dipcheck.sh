@@ -4,7 +4,7 @@
 # claims involve (32K/64K/128K), then pools with the existing canonical seed-1234 run (n=75/cell,
 # already complete: niah_canonical/main_{full,snapkv,varrate}) -> n=225 paired examples per cell.
 #
-# Reuses the EXISTING parametric worker run_niah_llama_canonical.sh (already GPU-proven by 5 completed
+# Reuses the EXISTING parametric worker run_niah_canonical.sh (already GPU-proven by 5 completed
 # slices) rather than adding a new one -- so this kit is a submit script + the analyzer, no new runner.
 # One job per (seed, config) = 6 short shared jobs (~1.5h each) so they backfill, the lesson from the
 # aggsweep monoliths. 16K is deliberately skipped for the extra seeds: it is saturated at 100% for
@@ -17,7 +17,7 @@
 # Usage: bash scripts/submit_niah_dipcheck.sh
 set -e
 cd "$(dirname "$0")/.."
-S=scripts/run_niah_llama_canonical.sh
+S=scripts/run_niah_canonical.sh
 LENS="32768 65536 131072"
 sub () {  # $1=jobname $2=seed $3=config $4=outsub
   NIAH_PHASE_CONFIGS="$3" NIAH_PHASE_OUT="$4" NIAH_PHASE_SEED="$2" \

@@ -6,7 +6,7 @@
 # Usage: bash scripts/submit_niah_parallel.sh
 set -e
 cd "$(dirname "$0")/.."
-S=scripts/run_niah_llama_canonical.sh
+S=scripts/run_niah_canonical.sh
 sub () {  # $1=job-name  $2=time  $3=CONFIGS  $4=OUT  [$5=SEED  $6=LENS  $7=NVAR]
   # Set the phase vars as REAL env vars, then --export=ALL propagates them. Do NOT list them inside
   # --export=... : SLURM splits that list on commas, so a comma-containing value like
