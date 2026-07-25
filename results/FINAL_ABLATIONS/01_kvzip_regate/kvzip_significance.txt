@@ -1,0 +1,31 @@
+================================================================================================
+GOLD-STANDARD §16 re-gate: paired-OVER-EXAMPLES bootstrap (VarRate - baseline; + => VarRate better)
+================================================================================================
+
+### Llama, agnostic   [/path/to/team_workdir/kvpress_results/kvzip_pex_llama/agnostic]
+    VarRate vs KVzip                   meanΔ= +0.88  95%CI[ -1.39, +3.20]  win/tie 92/411 of 600  -> TIE (n.s.)
+    VarRate vs snapkv_kr20             meanΔ=+10.47  95%CI[ +7.86,+13.13]  win/tie 167/383 of 600  -> VarRate sig. BETTER
+    VarRate vs adakv_kr20              meanΔ= +8.73  95%CI[ +6.18,+11.32]  win/tie 156/386 of 600  -> VarRate sig. BETTER
+    VarRate vs pca_kr20                meanΔ=+14.03  95%CI[+10.50,+17.51]  win/tie 163/337 of 600  -> VarRate sig. BETTER
+    VarRate vs kvzippin_kr20           meanΔ= +0.26  95%CI[ -2.16, +2.73]  win/tie 92/405 of 600  -> TIE (n.s.)
+
+### Llama, aware   [/path/to/team_workdir/kvpress_results/kvzip_pex_llama/aware]
+    VarRate vs KVzip                   meanΔ= -0.03  95%CI[ -1.47, +1.44]  win/tie 63/466 of 600  -> TIE (n.s.)
+    VarRate vs snapkv_kr20             meanΔ= +0.97  95%CI[ -0.28, +2.21]  win/tie 77/457 of 600  -> TIE (n.s.)
+
+### Qwen, agnostic   [/path/to/team_workdir/kvpress_results/kvzip_pex_qwen/agnostic]
+    VarRate vs KVzip                   meanΔ= -4.64  95%CI[ -7.12, -2.17]  win/tie 73/396 of 600  -> VarRate sig. WORSE
+    VarRate vs snapkv_kr20             meanΔ=+10.44  95%CI[ +8.00,+12.91]  win/tie 144/403 of 600  -> VarRate sig. BETTER
+    VarRate vs adakv_kr20              meanΔ=+11.51  95%CI[ +8.98,+14.07]  win/tie 154/391 of 600  -> VarRate sig. BETTER
+    VarRate vs pca_kr20                meanΔ=+29.46  95%CI[+25.79,+33.13]  win/tie 283/249 of 600  -> VarRate sig. BETTER
+    VarRate vs kvzippin_kr20           meanΔ= -4.13  95%CI[ -6.54, -1.74]  win/tie 77/393 of 600  -> VarRate sig. WORSE
+
+### Qwen, aware   [/path/to/team_workdir/kvpress_results/kvzip_pex_qwen/aware]
+    VarRate vs KVzip                   meanΔ= +0.52  95%CI[ -1.13, +2.19]  win/tie 73/450 of 600  -> TIE (n.s.)
+    VarRate vs snapkv_kr20             meanΔ= +1.29  95%CI[ -0.00, +2.58]  win/tie 80/459 of 600  -> TIE (n.s.)
+
+------------------------------------------------------------------------------------------------
+    POOLED (STRATIFIED, 4 cells, n=2400)  meanΔ= -0.82  95%CI[ -1.83, +0.17]  -> TIE (n.s.)
+    NOTE: pool is dominated by the single non-tie cell; the honest headline is the
+          per-cell result above (e.g. 3 ties + 1 loss), NOT this pooled number.
+================================================================================================

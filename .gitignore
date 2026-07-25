@@ -6,3 +6,10 @@ __pycache__/
 *.err
 hf_cache/
 token
+
+# SLURM logs are ignored everywhere by the rules above (logs/ is a scratch dir shared across
+# sessions), EXCEPT under results/FINAL_ABLATIONS/, where each ablation's .out/.err are deliberate
+# evidence committed alongside its results. Without these negations `git add` silently skips them --
+# which it did once, producing a commit that claimed to include 146 log files and included zero.
+!results/FINAL_ABLATIONS/**/logs/*.out
+!results/FINAL_ABLATIONS/**/logs/*.err
