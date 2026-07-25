@@ -17,11 +17,18 @@
 # Usage: bash scripts/submit_niah_ranktrace.sh
 set -e
 cd "$(dirname "$0")/.."
-NIAH_PHASE_MODEL=llama NIAH_PHASE_CONFIGS="varrate:0.20" NIAH_PHASE_OUT="ranktrace" \
-NIAH_PHASE_SEED=1234 NIAH_PHASE_LENS="32768 65536 131072" NIAH_PHASE_NVAR=8 \
-NIAH_PHASE_LOGRANKS=1 NIAH_PHASE_RANK_STRIDE="${NIAH_PHASE_RANK_STRIDE:-1}" \
-  JID=$(sbatch --parsable --job-name=niah_ranktrace --time=03:00:00 --export=ALL \
-        scripts/run_niah_canonical.sh)
+# The env prefix must attach to the sbatch command ITSELF, not to an assignment whose right-hand side
+# is a command substitution: `VAR=x JID=$(sbatch ...)` does NOT put VAR in sbatch's environment (the
+# substitution is expanded before the prefix takes effect), so --export=ALL then exports a shell that
+# never had the phase vars and the worker silently falls back to its DEFAULTS. That is exactly what
+# happened to job 20462468: it ran the default 4-config x 4-length sweep under seed 1234 instead of the
+# seed-777 slice it was meant to be, and burned 3h into a TIMEOUT. Verified: `FOO=bar OUT=$(env|grep -c
+# ^FOO=)` gives 0, while `FOO=bar env|grep -c ^FOO=` gives 1.
+JID=$(NIAH_PHASE_MODEL=llama NIAH_PHASE_CONFIGS="varrate:0.20" NIAH_PHASE_OUT="ranktrace" \
+      NIAH_PHASE_SEED=1234 NIAH_PHASE_LENS="32768 65536 131072" NIAH_PHASE_NVAR=8 \
+      NIAH_PHASE_LOGRANKS=1 NIAH_PHASE_RANK_STRIDE="${NIAH_PHASE_RANK_STRIDE:-1}" \
+      sbatch --parsable --job-name=niah_ranktrace --time=03:00:00 --export=ALL \
+             scripts/run_niah_canonical.sh)
 echo "niah_ranktrace -> $JID"
 echo
 echo "When it finishes, analyze the needle-rank profile:"
