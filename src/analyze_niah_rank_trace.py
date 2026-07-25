@@ -107,7 +107,10 @@ def main():
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    per_L, agg_L = {}, {}
+    # The headline statistics used to be printed and nothing more, so the committed JSON held only raw
+    # per-example pairs and whoever read it later had to re-derive the numbers (or trust a log). Both
+    # summaries below are persisted now -- same values, computed once, written where the result lives.
+    per_L, agg_L, nvr_stats, paired = {}, {}, {}, []
     for L in args.lens:
         path = os.path.join(args.results_dir, f"rank_log_{args.tag}_{L}.pt")
         if not os.path.exists(path):
@@ -123,6 +126,9 @@ def main():
         if ex:
             nd = [v[0] for v in ex.values()]; ot = [v[1] for v in ex.values()]
             lo, hi = boot_ci([v[0] - v[1] for v in ex.values()])
+            nvr_stats[L] = {"needle_mean": float(np.mean(nd)), "rest_mean": float(np.mean(ot)),
+                            "delta": float(np.mean(nd) - np.mean(ot)), "ci95": [float(lo), float(hi)],
+                            "n_needles": len(ex), "significant": not (lo <= 0 <= hi)}
             print(f"        NEEDLE rank={np.mean(nd):6.1f}  vs rest={np.mean(ot):6.1f}  "
                   f"Δ={np.mean(nd)-np.mean(ot):+6.1f} CI[{lo:+.1f},{hi:+.1f}]  (n={len(ex)} needle instances)")
         print()
@@ -139,6 +145,8 @@ def main():
             diffs = [per_L[L][k][0] - per_L[base][k][0] for k in shared]
             lo, hi = boot_ci(diffs)
             v = "n.s." if lo <= 0 <= hi else ("HIGHER" if lo > 0 else "LOWER")
+            paired.append({"L": L, "base": base, "delta": float(np.mean(diffs)),
+                           "ci95": [float(lo), float(hi)], "n_pairs": len(shared), "verdict": v})
             print(f"    needle rank  L={L:<7} vs L={base:<7}  Δ={np.mean(diffs):+7.1f}  CI[{lo:+7.1f},{hi:+7.1f}]  "
                   f"n={len(shared)} pairs  -> {v}")
         print("\n    A length whose NEEDLE rank is significantly lower is an allocation-side mechanism")
@@ -147,7 +155,10 @@ def main():
         print("    paper's current fully-open 'mechanism not established'.")
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-        json.dump({"agg": {str(k): v for k, v in agg_L.items()},
+        json.dump({"tag": args.tag, "rmin": args.rmin,
+                   "agg": {str(k): v for k, v in agg_L.items()},
+                   "needle_vs_rest_stats": {str(k): v for k, v in nvr_stats.items()},
+                   "paired_cross_length": paired,
                    "needle_vs_rest": {str(k): {f"{a}_{b}": v for (a, b), v in ex.items()} for k, ex in per_L.items()}},
                   open(args.out, "w"), indent=2)
         print(f"\nwrote {args.out}")

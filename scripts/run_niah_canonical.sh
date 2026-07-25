@@ -80,9 +80,16 @@ OUT="/path/to/team_workdir/kvpress_results/${ROOT}/${SUB}"          # ROOT is pe
 # wasted time and a length the slice never evaluates.
 SMOKELEN=$(echo $LENS | tr ' ' '\n' | sort -n | tail -1)
 echo "=== SMOKE (STRICT): one ${SMOKELEN}-token prefill for '$SMOKECFG' on the 2-GPU shard -- OOM crashes HERE ==="
+# The smoke dir is per-JOB, not per-OUT. Several slices may share one OUT on purpose: splitting a
+# slice by length lets each length run as its own sub-1h interactive job while the per-length
+# pred_*.json files still land in one dir and merge for free (analyze_niah_scaling.load_dir globs
+# pred_*). With a shared "${OUT}_smoke" those concurrent jobs would race -- the first to finish
+# `rm -rf`s the dir out from under the others' in-flight smoke write, failing the OOM gate for a
+# reason that has nothing to do with memory.
+SMOKEDIR="${OUT}_smoke_${SLURM_JOB_ID:-$$}"
 NIAH_LENS="$SMOKELEN" NIAH_DEPTHS="50" NIAH_VARIANTS=1 RUN_CONFIGS="$SMOKECFG" NIAH_SEED="$SEED" \
-  python "$NR" "${OUT}_smoke" || { echo "SMOKE_FAILED (shard does not fit ${SMOKELEN} for $SMOKECFG)"; exit 1; }
-rm -rf "${OUT}_smoke"                                        # discard the smoke output
+  python "$NR" "$SMOKEDIR" || { echo "SMOKE_FAILED (shard does not fit ${SMOKELEN} for $SMOKECFG)"; exit 1; }
+rm -rf "$SMOKEDIR"                                           # discard the smoke output
 
 echo "=== SLICE '$SUB': configs=$CFG lens=$LENS seed=$SEED nvar=$NVAR (n=$((NVAR*5))/cell) ==="
 NIAH_SEED="$SEED" NIAH_LENS="$LENS" NIAH_DEPTHS="10 30 50 70 90" NIAH_VARIANTS="$NVAR" \
