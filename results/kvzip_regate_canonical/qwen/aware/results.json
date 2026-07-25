@@ -1,0 +1,62 @@
+{
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    },
+    "musique": {
+      "mean": 25.96,
+      "n": 200,
+      "std": 36.371,
+      "ci95": 5.041
+    },
+    "qasper": {
+      "mean": 41.98,
+      "n": 200,
+      "std": 37.182,
+      "ci95": 5.153
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    },
+    "musique": {
+      "mean": 28.68,
+      "n": 200,
+      "std": 37.479,
+      "ci95": 5.194
+    },
+    "qasper": {
+      "mean": 43.12,
+      "n": 200,
+      "std": 37.966,
+      "ci95": 5.262
+    }
+  },
+  "kvzippin_kr20": {
+    "passage_retrieval_en": {
+      "mean": 96.5,
+      "n": 200,
+      "std": 18.378,
+      "ci95": 2.547
+    },
+    "musique": {
+      "mean": 29.14,
+      "n": 200,
+      "std": 38.545,
+      "ci95": 5.342
+    },
+    "qasper": {
+      "mean": 44.62,
+      "n": 200,
+      "std": 39.463,
+      "ci95": 5.469
+    }
+  }
+}

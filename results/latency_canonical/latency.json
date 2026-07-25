@@ -1,0 +1,155 @@
+{
+  "_meta": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+    "longbench_rev": "2e9ade51ebf45d98942056c0716234f9d5d257d5",
+    "query_aware": true,
+    "n_sampled": 22,
+    "warmup": 4,
+    "repeats": 3,
+    "configs": [
+      "full",
+      "snapkv:0.20",
+      "varrate:0.20",
+      "kivi:2:2"
+    ],
+    "layers": 32,
+    "host": "gpua017.delta.ncsa.illinois.edu",
+    "slurm_job": "20478076",
+    "exclusive": "unknown"
+  },
+  "full": {
+    "passage_retrieval_en": {
+      "rep0_mean_s": 1.24,
+      "rep0_std_s": 0.157,
+      "n": 18,
+      "mean_ctx_tokens": 12283.6,
+      "mean_gen_tokens": 3.0,
+      "median_gen_tokens": 3.0,
+      "max_new_tokens": 52,
+      "rep1_mean_s": 1.243,
+      "rep1_std_s": 0.159,
+      "rep2_mean_s": 1.241,
+      "rep2_std_s": 0.156
+    },
+    "gov_report": {
+      "rep0_mean_s": 18.552,
+      "rep0_std_s": 5.025,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 483.2,
+      "median_gen_tokens": 491.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 18.546,
+      "rep1_std_s": 5.057
+    }
+  },
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "rep0_mean_s": 1.259,
+      "rep0_std_s": 0.156,
+      "rep0_compress_s_per_call": 0.0018,
+      "rep0_compress_frac": 0.0457,
+      "n": 18,
+      "mean_ctx_tokens": 12283.6,
+      "mean_gen_tokens": 3.0,
+      "median_gen_tokens": 3.0,
+      "max_new_tokens": 52,
+      "rep1_mean_s": 1.26,
+      "rep1_std_s": 0.155,
+      "rep1_compress_s_per_call": 0.0018,
+      "rep1_compress_frac": 0.0457,
+      "rep2_mean_s": 1.26,
+      "rep2_std_s": 0.154,
+      "rep2_compress_s_per_call": 0.0018,
+      "rep2_compress_frac": 0.0457
+    },
+    "gov_report": {
+      "rep0_mean_s": 16.422,
+      "rep0_std_s": 3.583,
+      "rep0_compress_s_per_call": 0.00657,
+      "rep0_compress_frac": 0.0128,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 453.2,
+      "median_gen_tokens": 451.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 16.593,
+      "rep1_std_s": 3.175,
+      "rep1_compress_s_per_call": 0.00339,
+      "rep1_compress_frac": 0.0065
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "rep0_mean_s": 1.774,
+      "rep0_std_s": 0.222,
+      "rep0_compress_s_per_call": 0.0166,
+      "rep0_compress_frac": 0.2995,
+      "n": 18,
+      "mean_ctx_tokens": 12283.6,
+      "mean_gen_tokens": 3.0,
+      "median_gen_tokens": 3.0,
+      "max_new_tokens": 52,
+      "rep1_mean_s": 1.771,
+      "rep1_std_s": 0.22,
+      "rep1_compress_s_per_call": 0.01656,
+      "rep1_compress_frac": 0.2991,
+      "rep2_mean_s": 1.775,
+      "rep2_std_s": 0.223,
+      "rep2_compress_s_per_call": 0.01661,
+      "rep2_compress_frac": 0.2995
+    },
+    "gov_report": {
+      "rep0_mean_s": 17.953,
+      "rep0_std_s": 6.182,
+      "rep0_compress_s_per_call": 0.02631,
+      "rep0_compress_frac": 0.0469,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 442.3,
+      "median_gen_tokens": 442.5,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 18.128,
+      "rep1_std_s": 5.962,
+      "rep1_compress_s_per_call": 0.02816,
+      "rep1_compress_frac": 0.0497
+    }
+  },
+  "kivi_k2v2": {
+    "passage_retrieval_en": {
+      "rep0_mean_s": 1.321,
+      "rep0_std_s": 0.167,
+      "rep0_compress_s_per_call": 0.00072,
+      "rep0_compress_frac": 0.0174,
+      "n": 18,
+      "mean_ctx_tokens": 12283.6,
+      "mean_gen_tokens": 3.3,
+      "median_gen_tokens": 3.0,
+      "max_new_tokens": 52,
+      "rep1_mean_s": 1.32,
+      "rep1_std_s": 0.167,
+      "rep1_compress_s_per_call": 0.00072,
+      "rep1_compress_frac": 0.0175,
+      "rep2_mean_s": 1.319,
+      "rep2_std_s": 0.166,
+      "rep2_compress_s_per_call": 0.00072,
+      "rep2_compress_frac": 0.0174
+    },
+    "gov_report": {
+      "rep0_mean_s": 17.745,
+      "rep0_std_s": 5.549,
+      "rep0_compress_s_per_call": 0.00097,
+      "rep0_compress_frac": 0.0018,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 456.8,
+      "median_gen_tokens": 452.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 17.699,
+      "rep1_std_s": 5.51,
+      "rep1_compress_s_per_call": 0.00089,
+      "rep1_compress_frac": 0.0016
+    }
+  }
+}

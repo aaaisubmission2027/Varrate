@@ -1,0 +1,122 @@
+{
+  "pca_kr20": {
+    "passage_retrieval_en": {
+      "mean": 53.5,
+      "n": 200,
+      "std": 49.877,
+      "ci95": 6.913
+    },
+    "musique": {
+      "mean": 29.75,
+      "n": 200,
+      "std": 40.388,
+      "ci95": 5.598
+    },
+    "qasper": {
+      "mean": 43.3,
+      "n": 200,
+      "std": 33.494,
+      "ci95": 4.642
+    }
+  },
+  "snapkv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 86.5,
+      "n": 200,
+      "std": 34.172,
+      "ci95": 4.736
+    },
+    "musique": {
+      "mean": 25.35,
+      "n": 200,
+      "std": 39.451,
+      "ci95": 5.468
+    },
+    "qasper": {
+      "mean": 25.39,
+      "n": 200,
+      "std": 31.681,
+      "ci95": 4.391
+    }
+  },
+  "adakv_kr20": {
+    "passage_retrieval_en": {
+      "mean": 88.0,
+      "n": 200,
+      "std": 32.496,
+      "ci95": 4.504
+    },
+    "musique": {
+      "mean": 25.36,
+      "n": 200,
+      "std": 40.453,
+      "ci95": 5.607
+    },
+    "qasper": {
+      "mean": 29.08,
+      "n": 200,
+      "std": 31.155,
+      "ci95": 4.318
+    }
+  },
+  "varrate_kr20": {
+    "passage_retrieval_en": {
+      "mean": 98.0,
+      "n": 200,
+      "std": 14.0,
+      "ci95": 1.94
+    },
+    "musique": {
+      "mean": 30.06,
+      "n": 200,
+      "std": 41.985,
+      "ci95": 5.819
+    },
+    "qasper": {
+      "mean": 40.58,
+      "n": 200,
+      "std": 33.951,
+      "ci95": 4.705
+    }
+  },
+  "kvzip_kr20": {
+    "passage_retrieval_en": {
+      "mean": 96.0,
+      "n": 200,
+      "std": 19.596,
+      "ci95": 2.716
+    },
+    "musique": {
+      "mean": 25.02,
+      "n": 200,
+      "std": 39.193,
+      "ci95": 5.432
+    },
+    "qasper": {
+      "mean": 44.99,
+      "n": 200,
+      "std": 36.47,
+      "ci95": 5.055
+    }
+  },
+  "kvzippin_kr20": {
+    "passage_retrieval_en": {
+      "mean": 96.0,
+      "n": 200,
+      "std": 19.596,
+      "ci95": 2.716
+    },
+    "musique": {
+      "mean": 26.06,
+      "n": 200,
+      "std": 40.66,
+      "ci95": 5.635
+    },
+    "qasper": {
+      "mean": 45.79,
+      "n": 200,
+      "std": 37.185,
+      "ci95": 5.154
+    }
+  }
+}
