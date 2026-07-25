@@ -1,0 +1,42 @@
+{
+  "varrate_kr9": {
+    "passage_retrieval_en": {
+      "mean": 20.0,
+      "n": 20,
+      "std": 40.0,
+      "ci95": 17.531
+    },
+    "gov_report": {
+      "mean": 23.67,
+      "n": 20,
+      "std": 3.342,
+      "ci95": 1.465
+    },
+    "musique": {
+      "mean": 23.5,
+      "n": 20,
+      "std": 39.909,
+      "ci95": 17.491
+    }
+  },
+  "varrate_rmin0_kr9": {
+    "passage_retrieval_en": {
+      "mean": 25.0,
+      "n": 20,
+      "std": 43.301,
+      "ci95": 18.978
+    },
+    "gov_report": {
+      "mean": 24.35,
+      "n": 20,
+      "std": 2.578,
+      "ci95": 1.13
+    },
+    "musique": {
+      "mean": 17.5,
+      "n": 20,
+      "std": 36.315,
+      "ci95": 15.916
+    }
+  }
+}

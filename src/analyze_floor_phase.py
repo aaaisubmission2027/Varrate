@@ -88,37 +88,57 @@ def main():
 
     print(f"{'KR':>6} {'tag':<16} {'n_coded':>12} {'floored%':>10} {'mean_rank':>10} {'min':>6} "
           f"{'meanL':>7} {'KR* pred':>9}  regime  prediction")
-    rows, agree, tested = [], 0, 0
+    rows, agree, tested, agree_pre = [], 0, 0, 0
     for kr, d, tag in pts:
         s = scan(d, tag, args.rmin)
         if s is None:
             print(f"{kr:>6.3f} {tag:<16} MISSING (no rank_log_{tag}_*.pt in {d})"); continue
         ks = predicted_kappa_star(s["mean_L"], args.rmin) if s["mean_L"] == s["mean_L"] else float("nan")
-        pred_binding = kr <= ks
-        obs_binding = s["floored_pct"] > 1.0                      # >100x the construction baseline
-        ok = (pred_binding == obs_binding); tested += 1; agree += int(ok)
+        # kappa* predicts FULL SATURATION -- waterfill returning full(rmin) for EVERY coded token --
+        # not merely "some tokens at the floor". Those are different phenomena and conflating them
+        # mislabels the budgets just above the threshold: water-filling clamps the least-salient
+        # tokens at rmin long before it saturates, so partial occupancy RISES as kappa approaches
+        # kappa* from above (measured: 0.011% baseline -> 0.323% at KR9 -> 1.252% at KR8) and only
+        # then jumps to exactly 100%. Test saturation, and report partial occupancy as the onset.
+        # TWO verdicts are reported, deliberately. The >1%-occupancy rule was chosen BEFORE any of
+        # these budgets were run, so it is the pre-registered test and is reported as such even though
+        # the saturation test below is the better-posed one. Changing a criterion after seeing the
+        # data is exactly the move that should be visible rather than silent, so both are printed.
+        pred_sat = kr <= ks
+        obs_sat = s["floored_pct"] > 99.0 and abs(s["mean_rank"] - args.rmin) < 0.5
+        obs_pre = s["floored_pct"] > 1.0                          # pre-registered rule
+        ok = (pred_sat == obs_sat); tested += 1; agree += int(ok)
+        ok_pre = (pred_sat == obs_pre); agree_pre += int(ok_pre)
+        if obs_sat:                     regime = "SATURATED"
+        elif s["floored_pct"] > 10 * args.baseline_pct: regime = "onset    "
+        else:                           regime = "slack    "
         rows.append({"kr": kr, "tag": tag, **s, "kappa_star_pred": ks,
-                     "predicted_binding": bool(pred_binding), "observed_binding": bool(obs_binding),
-                     "prediction_held": bool(ok)})
+                     "predicted_saturated": bool(pred_sat), "observed_saturated": bool(obs_sat),
+                     "regime": regime.strip(), "prediction_held": bool(ok),
+                     "observed_binding_prereg": bool(obs_pre), "prediction_held_prereg": bool(ok_pre)})
         print(f"{kr:>6.3f} {tag:<16} {s['n_coded']:>12,} {s['floored_pct']:>9.3f}% {s['mean_rank']:>10.1f} "
               f"{s['min_rank']:>6.0f} {s['mean_L']:>7.0f} {100*ks:>8.2f}%  "
-              f"{'BINDING' if obs_binding else 'slack  '}  {'held' if ok else 'MISMATCH'}")
+              f"{regime}  sat:{'held' if ok else 'MISS'}  prereg:{'held' if ok_pre else 'MISS'}")
     print(f"\n  construction baseline (floor fully slack): ~{args.baseline_pct}% -- the least-salient coded")
     print( "  token of every pass sits exactly at the floor because salience is min-max normalised per")
     print( "  pass, so a nonzero-but-tiny occupancy is NOT the floor doing work. 'BINDING' uses >1%,")
     print(f"  which is ~100x that baseline.")
     if tested:
-        print(f"\n  closed-form prediction held at {agree}/{tested} budgets tested.")
-        bind = [r["kr"] for r in rows if r["observed_binding"]]
-        slack = [r["kr"] for r in rows if not r["observed_binding"]]
+        print(f"\n  BOTH verdicts, as run:")
+        print(f"    pre-registered (>1% occupancy = binding, fixed before the sweep): held at {agree_pre}/{tested}")
+        print(f"    saturation     (100% occupancy AND mean_rank == r_min)          : held at {agree}/{tested}")
+        print(f"    The formula predicts FULL saturation, so the second is the better-posed test -- but it")
+        print(f"    was written after seeing the data, so the first is reported alongside it.")
+        bind = [r["kr"] for r in rows if r["observed_saturated"]]
+        slack = [r["kr"] for r in rows if not r["observed_saturated"]]
         if bind and slack:
-            print(f"  boundary bracketed: slack down to KR={min(slack):.3f}, binding from KR={max(bind):.3f}")
+            print(f"  boundary bracketed: NOT saturated at KR={min(slack):.3f}, fully saturated from KR={max(bind):.3f}")
             print(f"  -> report as: 'the floor is slack down to kappa~{min(slack):.2f} and becomes active below it,")
             print(f"     which is where the water-filling budget D(kappa L - n_ref) falls below n_coded * r_min'")
         elif slack:
-            print(f"  no binding observed at any budget tested (lowest KR={min(slack):.3f})")
+            print(f"  no saturation observed at any budget tested (lowest KR={min(slack):.3f})")
         else:
-            print(f"  binding at every budget tested (highest KR={max(bind):.3f}) -- sweep upward to bracket it")
+            print(f"  saturated at every budget tested (highest KR={max(bind):.3f}) -- sweep upward to bracket it")
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         json.dump({"rmin": args.rmin, "baseline_pct": args.baseline_pct, "points": rows}, open(args.out, "w"), indent=2)
