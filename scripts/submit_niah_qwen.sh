@@ -2,9 +2,9 @@
 # Review follow-up F2: does the 64K dip / 128K recovery replicate on a SECOND model?
 # App. app:niah's entire >16K result is Llama-only, while every other main result in the paper is
 # reported on two models specifically to show the effect is not one architecture's quirk. This runs
-# the SAME controlled NIAH protocol on Qwen2.5-7B (own canonical basis, 2-GPU shard, all 4 lengths,
-# n=75/cell, dumps on), then the analyzer gives per-model paired dip/recovery tests plus a
-# side-by-side length x model table.
+# the SAME controlled NIAH protocol on Qwen2.5-7B (own canonical basis, 2-GPU shard, n=75/cell,
+# dumps on) over Qwen's NATIVE length range (16K/32K -- see the blocker note below), then the
+# analyzer gives per-model paired dip/recovery tests plus a side-by-side length x model table.
 #
 # SEED = 1234, THE SAME AS LLAMA (deviates from the ablation branch's run_niah_qwen_controlled.sh, which
 # used 4321). The question here is "is the dip model-specific?", so the clean design changes exactly
@@ -15,10 +15,12 @@
 # VALUES fixed is the part we can control.
 #
 # Reuses the parametric worker run_niah_canonical.sh via NIAH_PHASE_MODEL=qwen (canonical env, pinned
-# haystack, STRICT OOM, per-job runner copy). Qwen's full KV @128K is 7.5GB vs Llama's 17.2GB
-# (28 layers x 4 kv-heads vs 32 x 8), so the 2-GPU shard that already fits Llama fits Qwen easily --
-# the worker still runs its STRICT 128K smoke first, which fails fast if that ever stops holding.
-# One job per config = 3 short shared jobs so they backfill.
+# haystack, STRICT OOM, per-job runner copy). The worker smokes at the LARGEST length the slice
+# actually runs (32K here, not a pointless 128K prefill), and memory was never the constraint anyway:
+# Qwen's full KV @128K is 7.5GB vs Llama's 17.2GB (28 layers x 4 kv-heads vs 32 x 8).
+# SLICED BY CONFIG, NOT BY LENGTH: 3 short shared jobs that backfill, while keeping BOTH lengths in
+# each run dir -- the analyzer pairs lengths WITHIN a dir (that pairing is what makes the McNemar
+# test valid), so splitting 16K and 32K into separate jobs would silently destroy the paired analysis.
 #
 # COMMA-SAFE: phase vars set as REAL env vars, then --export=ALL (SLURM splits --export lists on commas).
 # Usage: bash scripts/submit_niah_qwen.sh
@@ -57,7 +59,7 @@ echo "Qwen NIAH lengths: $LENS   (QWEN_LENS_MODE=${QWEN_LENS_MODE:-native})"
 sub () {  # $1=jobname $2=config $3=outsub
   NIAH_PHASE_MODEL=qwen NIAH_PHASE_CONFIGS="$2" NIAH_PHASE_OUT="$3" NIAH_PHASE_SEED=1234 \
   NIAH_PHASE_LENS="$LENS" NIAH_PHASE_NVAR=15 \
-    sbatch --parsable --job-name="$1" --time=05:00:00 --export=ALL "$S"
+    sbatch --parsable --job-name="$1" --time=02:00:00 --export=ALL "$S"   # 16K+32K only -> ~40min; short walls backfill
 }
 echo "qwen_full    -> $(sub niah_qw_full    'full'         main_full)"
 echo "qwen_snapkv  -> $(sub niah_qw_snapkv  'snapkv:0.20'  main_snapkv)"

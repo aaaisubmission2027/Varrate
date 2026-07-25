@@ -66,9 +66,14 @@ trap 'rm -f "$EVAL/$NR"' EXIT                                # always clean up t
 cd "$EVAL"
 OUT="/path/to/team_workdir/kvpress_results/${ROOT}/${SUB}"          # ROOT is per-model (see NIAH_PHASE_MODEL above)
 
-echo "=== SMOKE (STRICT): one 128K prefill for '$SMOKECFG' on the 2-GPU shard -- OOM crashes HERE ==="
-NIAH_LENS="131072" NIAH_DEPTHS="50" NIAH_VARIANTS=1 RUN_CONFIGS="$SMOKECFG" NIAH_SEED="$SEED" \
-  python "$NR" "${OUT}_smoke" || { echo "SMOKE_FAILED (shard does not fit 128K for $SMOKECFG)"; exit 1; }
+# Smoke at the LARGEST length this slice actually runs (was hardcoded 131072). The smoke's job is
+# "does the biggest cell fit in memory before we commit hours to the sweep" -- for a slice that stops
+# at 32K (e.g. the Qwen native-range run, since Qwen2.5-7B's context is 32K) a 128K prefill is both
+# wasted time and a length the slice never evaluates.
+SMOKELEN=$(echo $LENS | tr ' ' '\n' | sort -n | tail -1)
+echo "=== SMOKE (STRICT): one ${SMOKELEN}-token prefill for '$SMOKECFG' on the 2-GPU shard -- OOM crashes HERE ==="
+NIAH_LENS="$SMOKELEN" NIAH_DEPTHS="50" NIAH_VARIANTS=1 RUN_CONFIGS="$SMOKECFG" NIAH_SEED="$SEED" \
+  python "$NR" "${OUT}_smoke" || { echo "SMOKE_FAILED (shard does not fit ${SMOKELEN} for $SMOKECFG)"; exit 1; }
 rm -rf "${OUT}_smoke"                                        # discard the smoke output
 
 echo "=== SLICE '$SUB': configs=$CFG lens=$LENS seed=$SEED nvar=$NVAR (n=$((NVAR*5))/cell) ==="
