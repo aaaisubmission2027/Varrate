@@ -19,7 +19,11 @@
 #   R5/R7: canonical env, pinned snapshot, self-describing pex artifacts.
 #   R6: ACID is the CANONICAL floor varrate_kr20, NOT the paper's appendix-basis numbers.
 #   R8/R9: smoke discarded; robust incremental results.
-# Regime: query-AGNOSTIC (matches the floor ablation it cross-checks; QUERY_AWARE=0 explicit).
+# Regime: query-AWARE. The paper states tab:rankcap is query-aware (TechnicalAppendix.tex:1111,
+# "Llama-3.1-8B, query-aware, the same 3-task subset used in Appendix app:floor"), and app:floor is
+# itself aware. My first run set QUERY_AWARE=0 on the mistaken belief that the floor ablation it
+# cross-checks was agnostic; those numbers are internally valid (the R1024 no-op reproduced the
+# canonical AGNOSTIC varrate_kr20 exactly: 98.0/29.95/30.06) but cannot replace tab:rankcap.
 #
 # ***ACID TEST*** (R=1024 is a mathematical no-op -> must reproduce the canonical floor job's KR20 cells,
 # job 20441586, same env/basis):
@@ -43,7 +47,7 @@ cp "$REPO/src/router_run_pex.py" "$EVAL/$PEX"
 trap 'rm -f "$EVAL/$PEX"' EXIT
 cp "$REPO/src/varrate_rank_press.py" "$EVAL/varrate_rank_press.py"          # fixed import name; identical bytes across jobs
 cd "$EVAL"
-OUT=/path/to/team_workdir/kvpress_results/rankcap_pex_llama
+OUT=/path/to/team_workdir/kvpress_results/rankcap_pex_llama_aware
 
 # --- build the extended-rank basis for R=2048, if absent (R1 fix makes CALIB_MAXRANK actually take) ---
 if [ ! -f "$EXT" ]; then
@@ -54,16 +58,16 @@ echo "=== VERIFYING extended basis: true subspace alignment + actually-extended 
 python "$REPO/scripts/verify_rank2048_basis.py" "$ORIG" "$EXT" || { echo "VERIFY_R2048_FAILED"; exit 1; }
 
 echo "=== SMOKE (2%): R256/R512/R1024 on ORIG + R2048 on EXT ==="
-PCA_BASES="$ORIG" QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en" \
+PCA_BASES="$ORIG" QUERY_AWARE=1 RUN_TASKS="passage_retrieval_en" \
   RUN_CONFIGS="varrate:0.20:mass:waterfill:R256,varrate:0.20:mass:waterfill:R1024" \
   RUN_FRACTION=0.02 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/smoke" || { echo "SMOKE_FAILED"; exit 1; }
-PCA_BASES="$EXT" QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en" \
+PCA_BASES="$EXT" QUERY_AWARE=1 RUN_TASKS="passage_retrieval_en" \
   RUN_CONFIGS="varrate:0.20:mass:waterfill:R2048" \
   RUN_FRACTION=0.02 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/smoke_r2048" || { echo "SMOKE_R2048_FAILED"; exit 1; }
 rm -rf "${OUT}/smoke" "${OUT}/smoke_r2048"                   # R8: discard smoke output
 
 echo "=== R256/R512/R1024 on the canonical basis (ACID -> R1024 = 99.5/30.45/31.97) ==="
-PCA_BASES="$ORIG" QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en gov_report musique" \
+PCA_BASES="$ORIG" QUERY_AWARE=1 RUN_TASKS="passage_retrieval_en gov_report musique" \
   RUN_CONFIGS="varrate:0.20:mass:waterfill:R256,varrate:0.20:mass:waterfill:R512,varrate:0.20:mass:waterfill:R1024" \
   RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/main"
 
@@ -71,7 +75,7 @@ echo "=== R2048 on the extended basis (the no-cap ceiling; genuinely rank-2048, 
 # SEPARATE dir: router_run_pex.py starts results={} per process, so writing R2048 into ${OUT}/main would
 # OVERWRITE the R256/512/1024 results.json. pex_*.json are per-tag and never collide, but results.json
 # would lose 3 arms. Keep the runs in their own dirs; the per-tag pex dumps are the source of truth.
-PCA_BASES="$EXT" QUERY_AWARE=0 RUN_TASKS="passage_retrieval_en gov_report musique" \
+PCA_BASES="$EXT" QUERY_AWARE=1 RUN_TASKS="passage_retrieval_en gov_report musique" \
   RUN_CONFIGS="varrate:0.20:mass:waterfill:R2048" \
   RUN_FRACTION=1.0 RUN_DUMP_PEX=1 python "$PEX" "${OUT}/main_r2048"
 
