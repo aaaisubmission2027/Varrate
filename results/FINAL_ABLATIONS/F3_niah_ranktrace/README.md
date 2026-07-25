@@ -65,3 +65,14 @@ numbers) plus `agg` (deciles, correlations, floor occupancy) and the raw per-nee
 The rank traces themselves (1.9 GB of `.pt`) stay on scratch; regenerate with
 `bash scripts/submit_niah_ranktrace.sh`. The bootstrap is seeded (`boot_ci(seed=0)`), so re-running
 the analyzer reproduces the CIs exactly — verified across jobs 20483001 and 20483201.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20478604 ranktrace_smoke`
+- `20481545 niah_ranktrace`
+- `20483001+20483201 f3_analyze(run twice -- identical, confirms persistence patch changed no computation)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

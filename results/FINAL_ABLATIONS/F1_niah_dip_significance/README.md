@@ -45,3 +45,16 @@ n=225 with all three seeds at n=75.
 `dipcheck_analysis.json` (all 9 tests with CIs, b/c counts, per-seed coverage) and the per-cell
 `pred_*.json` dumps for all 10 run directories: `main_{full,snapkv,varrate,kivi}`,
 `dip_s5678_{full,snapkv,varrate}`, `dip_s9012_{full,snapkv,varrate}`.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20478322 dipcheck_smoke(FAILED -- caught the --out FileNotFoundError bug)`
+- `20478332 dipcheck_smoke(COMPLETED after fix)`
+- `20478385-89 dip_s5678/s9012_*`
+- `20482725-26 dip_s9012_v_L32/L64`
+- `20484545 dip_s9012_v_L128r(successful requeue after L128 timeout)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

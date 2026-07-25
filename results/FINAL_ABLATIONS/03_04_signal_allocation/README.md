@@ -44,3 +44,15 @@ run, a separate job on a separate day.
 ## Files
 
 `{llama,qwen}/{agnostic,aware}/pex_*.json` + `results.json`.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20433805 sigalloc_smoke`
+- `20440568 sigalloc_ll_canon`
+- `20440569 sigalloc_qw_canon`
+- `20486664 verify_rest(bootstrap re-check)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

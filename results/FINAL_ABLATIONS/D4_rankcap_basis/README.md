@@ -61,3 +61,14 @@ conflicts.
 
 `results_merged.json` (all 12 cells) and the 12 `pex_*.json` per-example vectors, which are what the
 paired-over-examples bootstrap consumes.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20458585 rankcap_smoke`
+- `20479262 rankcap_ll_canon(aware, cancelled after banking 3 cells)`
+- `20484849-54 rc_s_*(6 slices completing it)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

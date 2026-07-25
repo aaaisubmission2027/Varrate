@@ -51,3 +51,15 @@ Full output: `aggsweep_significance.txt`.
 bash scripts/submit_aggsweep_slices.sh                 # 6 slices
 python scripts/significance_aggsweep_pex.py            # paired tests (globs the kr* subdirs)
 ```
+
+## Logs
+
+SLURM job → what it did:
+
+- `20451440 aggsw_smoke`
+- `20465102-04 aggsw_ll_kr{8,10,12}`
+- `20465105-07 aggsw_qw_kr{8,10,12}`
+- `20486664 verify_rest(reproduced byte-for-byte)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

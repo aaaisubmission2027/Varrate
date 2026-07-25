@@ -77,3 +77,13 @@ That is a bounded, falsifiable, *derived* claim, in place of an open-ended "neve
 `kr{9,8,7,6,5}/results.json` + per-example dumps; `floor_phase_analysis.json` carries both verdicts
 per budget. The rank traces themselves (2.3 GB of `.pt`) stay on scratch — regenerate with
 `bash scripts/submit_floor_phase.sh`, then `python src/analyze_floor_phase.py --rmin 16 --point ...`.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20478885 floorphase_smoke`
+- `20481320-24 floorphase_kr{9,8,7,6,5}`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

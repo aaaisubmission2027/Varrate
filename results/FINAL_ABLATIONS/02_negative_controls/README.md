@@ -52,3 +52,14 @@ musique is specific to Llama-3.1-8B here. "Every task significant" is true for Q
 ## Files
 
 `{llama,qwen}/{agnostic,aware}/pex_*.json` + `results.json`.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20433053 ctrl_smoke`
+- `20433500 ctrl_ll_canon`
+- `20433501 ctrl_qw_canon`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

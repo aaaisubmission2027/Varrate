@@ -56,3 +56,14 @@ and the [rank-cap R1024 arm](../rankcap_aware_canonical/) — four separate jobs
 ## Files
 
 `kr{10,15,20}/pex_*.json` + `results.json`. The rank traces (17 GB of `.pt`) stay on scratch.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20440973 floor_smoke`
+- `20441586 floor_ll_canon`
+- `20486664 verify_rest(bootstrap re-check)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

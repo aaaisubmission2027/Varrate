@@ -49,3 +49,16 @@ an explicit merge. `results_firstslice.json` is the original job's partial aggre
 
 `results_merged.json` (all 9 cells, with per-task breakdowns and `n_oom` per cell) and the 9
 `pred_*.json` prediction dumps.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20461224 ruler_smoke`
+- `20461319 ruler_ll_canon(original single-length 16K, superseded)`
+- `20483595 probe_ruler`
+- `20478942 ruler_local_canon(cancelled after banking 4 cells)`
+- `20484845-48 ruler_s_*(4 slices completing it)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

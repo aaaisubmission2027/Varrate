@@ -32,3 +32,13 @@ regime.
 
 `{llama,qwen}/{agnostic,aware}/pex_*.json` — per-example score vectors, which is what the paired
 bootstrap consumes — plus each run's `results.json`.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20432563 kvzip_ll_canon`
+- `20432565 kvzip_qw_canon`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.

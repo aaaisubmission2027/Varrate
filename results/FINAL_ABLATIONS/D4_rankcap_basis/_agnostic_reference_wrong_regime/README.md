@@ -1,11 +1,13 @@
 # Basis-rank cap R sweep, canonical — QUERY-AGNOSTIC arm (branch-ablation #4 -> tab:rankcap)
 
-**Read the regime note first.** These are the **query-agnostic** results (job 20461318). The paper's
-`tab:rankcap` is **query-aware** (TechnicalAppendix.tex:1111: "Llama-3.1-8B, query-aware, the same
-3-task subset used in Appendix app:floor"). I set `QUERY_AWARE=0` on the mistaken belief that the
-floor ablation this cross-checks was agnostic — it is not. **These numbers therefore do not replace
-`tab:rankcap`**; the aware rerun does (job 20479262). They are kept because rank-cap behaviour under
-the reuse regime is a legitimate extra arm, and because this run is what validated the machinery.
+**⚠️ Superseded — the primary D4 result is one directory up: [`../`](../).** These are the
+**query-agnostic** results (job 20461318). The paper's `tab:rankcap` is **query-aware**
+(TechnicalAppendix.tex:1111: "Llama-3.1-8B, query-aware, the same 3-task subset used in Appendix
+app:floor"). I set `QUERY_AWARE=0` on the mistaken belief that the floor ablation this cross-checks
+was agnostic — it is not. **These numbers therefore do not replace `tab:rankcap`**; the aware rerun
+in the parent directory does. They are kept because rank-cap behaviour under the reuse regime is a
+legitimate extra arm, and because this run is what validated the machinery (the R1024-no-op acid and
+the extended-basis rank verification below).
 
 Canonical env: pinned LongBench `2e9ade51`, canonical basis, kvpress `d689d7f`, KR20, n=200/cell.
 

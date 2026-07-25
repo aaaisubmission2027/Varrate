@@ -44,3 +44,15 @@ the overhead slightly higher, not lower. Confirm against the completed run befor
 snapshot doubles as a control for the gov_report rerun: its rep0/rep1 ran **warm** (after passage)
 while the rerun's run **cold**, so if they agree, per-task allocator warm-up provably does not affect
 the measurement.
+
+## Logs
+
+SLURM job → what it did:
+
+- `20453498 latency_smoke`
+- `20483594 probe_latency`
+- `20478076 latency_ll_canon(TIMEOUT, partial)`
+- `20486457 latency_gov_canon(PENDING)`
+
+Raw `.out`/`.err` in `logs/`. Full canonical-env pins (LongBench rev, basis path, kvpress
+sha) are printed at the top of each `.out`.
