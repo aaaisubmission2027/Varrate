@@ -39,6 +39,8 @@ CONFIGS = os.environ.get("RUN_CONFIGS", "full,snapkv:0.20,kivi:2,varrate:0.20").
 SEED_ENV = os.environ.get("NIAH_SEED", "1234")                                   # default = controlled protocol (fig:niah)
 ALLOW_OOM = os.environ.get("NIAH_ALLOW_OOM", "0") == "1"                         # default STRICT: OOM raises
 DUMP = os.environ.get("NIAH_DUMP_PRED", "1") == "1"                              # default ON: raw generations per cell
+LOG_RANKS = os.environ.get("NIAH_LOG_RANKS", "0") == "1"                         # F3: dump VarRate per-token rank/salience traces
+LAYER_STRIDE = int(os.environ.get("NIAH_RANK_LAYER_STRIDE", "1"))                # keep every k-th layer's trace (size knob; see below)
 HAY_REV = os.environ.get("NIAH_HAYSTACK_REV", "43e65341c5f16ed179e3bc14f91c9104b5c98399")   # pinned snapshot
 os.makedirs(OUTDIR, exist_ok=True)
 
@@ -94,7 +96,14 @@ def make_press(spec):
     if name == "pca":
         kr = float(p[1]); return PCAPress(PCA_BASES, target_kr=kr), f"pca_kr{int(kr*100)}"
     if name == "varrate":
-        kr = float(p[1]); return VarRatePress(PCA_BASES, target_kr=kr), f"varrate_kr{int(kr*100)}"
+        kr = float(p[1])
+        if LOG_RANKS:                                                             # F3 mechanistic trace (audit F3-1):
+            # the sha-pinned canonical VarRatePress has NO log_ranks parameter -- passing one (as
+            # the ablation branch's niah_run.py:72 does) raises TypeError here. Tracing lives in the guarded
+            # subclass instead, the same one the floor ablation already uses and GPU-proved.
+            from varrate_trace_press import VarRateTracePress
+            return VarRateTracePress(PCA_BASES, target_kr=kr), f"varrate_kr{int(kr*100)}"
+        return VarRatePress(PCA_BASES, target_kr=kr), f"varrate_kr{int(kr*100)}"
     raise ValueError(spec)
 
 CITY = "San Francisco"
@@ -127,8 +136,10 @@ for L in LENS:
     print(f"\n== L={L} (real ctx≈{real_len} tok, {len(df0)} needle instances, seed={seed_for(L)}) ==", flush=True)
     for spec in CONFIGS:
         press, tag = make_press(spec); preds = []
+        rank_entries = []                                                        # F3: per-example tagged rank traces
         for i in range(len(df0)):
             row = df0.iloc[i]
+            if LOG_RANKS and hasattr(press, "_rank_log"): press._rank_log.clear()
             try:
                 with torch.inference_mode():
                     out = pipe(row["context"], questions=[row["question"]], answer_prefix=row["answer_prefix"],
@@ -138,6 +149,21 @@ for L in LENS:
                 if not ALLOW_OOM: raise                                          # STRICT default: infra failure crashes the job
                 preds.append(_OOM); torch.cuda.empty_cache()
                 print(f"  OOM(excluded) {tag} L={L} row{i}", flush=True)
+            if LOG_RANKS and getattr(press, "_rank_log", None):
+                # AUDIT F3-2: tag every trace entry with WHICH needle produced it and WHERE the needle
+                # sits, as a fraction of the context. Without this the trace is anonymous and the only
+                # possible analysis is a decile mean -- which cannot see a ~12-token needle inside a
+                # 6.5k-token decile (a full rank collapse would move that mean by <0.2%). The fraction
+                # is char-based and so is robust to the chat-template offset between context tokens and
+                # the press's KV indices, which an absolute token index would not be.
+                ctx = row["context"]; ndl = f"The special magic {CITY} number is: {int(row['num'])}."
+                j = ctx.find(ndl)
+                nf = [j / len(ctx), (j + len(ndl)) / len(ctx)] if j >= 0 else None
+                for e in press._rank_log:
+                    if LAYER_STRIDE > 1 and int(e["layer"]) % LAYER_STRIDE: continue   # size knob
+                    e.update(example=i, depth=int(row["needle_depth"]), num=int(row["num"]), needle_frac=nf)
+                    rank_entries.append(e)
+                press._rank_log.clear()
         ok = [i for i in range(len(df0)) if preds[i] is not _OOM]
         hits = {i: hit(preds[i], df0.iloc[i]["num"]) for i in ok}
         n = len(ok); acc = 100.0 * float(np.mean([hits[i] for i in ok])) if n else float("nan")
@@ -152,6 +178,11 @@ for L in LENS:
             json.dump([{"depth": int(df0.iloc[i]["needle_depth"]), "num": int(df0.iloc[i]["num"]),
                         "hit": hits.get(i), "pred": (None if preds[i] is _OOM else preds[i])} for i in range(len(df0))],
                       open(f"{OUTDIR}/pred_{tag}_{L}.json", "w"), indent=1)
+        if LOG_RANKS and rank_entries:                                           # F3: per-(tag,L) tagged rank trace
+            torch.save(rank_entries, f"{OUTDIR}/rank_log_{tag}_{L}.pt")
+            print(f"    wrote rank_log_{tag}_{L}.pt ({len(rank_entries)} layer-example entries, "
+                  f"stride={LAYER_STRIDE})", flush=True)
+            rank_entries = []
         json.dump(results, open(f"{OUTDIR}/results.json", "w"), indent=2)
         torch.cuda.empty_cache()
 print("NIAH_DONE", flush=True)

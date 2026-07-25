@@ -56,6 +56,14 @@ SUB="${NIAH_PHASE_OUT:-main}"
 SEED="${NIAH_PHASE_SEED:-1234}"
 LENS="${NIAH_PHASE_LENS:-16384 32768 65536 131072}"
 NVAR="${NIAH_PHASE_NVAR:-15}"
+# F3 opt-in: dump VarRate per-token rank/salience traces (routes to the guarded VarRateTracePress).
+# Traces are large -- ~1.18MB per (layer,example) at 128K, so 32 layers x 40 examples ~= 1.5GB per
+# length. NIAH_PHASE_RANK_STRIDE keeps every k-th layer to cut that proportionally.
+if [ "${NIAH_PHASE_LOGRANKS:-0}" = "1" ]; then
+  export NIAH_LOG_RANKS=1
+  export NIAH_RANK_LAYER_STRIDE="${NIAH_PHASE_RANK_STRIDE:-1}"
+  echo "rank tracing ON (layer stride ${NIAH_RANK_LAYER_STRIDE})"
+fi
 SMOKECFG="${CFG%%,*}"                                        # smoke this slice's FIRST config at 128K
 
 REPO=/path/to/team_workdir/KV_compression
