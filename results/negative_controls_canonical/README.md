@@ -5,41 +5,49 @@ Llama-3.1-8B-Instruct + Qwen2.5-7B-Instruct, KR20, both regimes, n=200/task, pin
 `position` (salience replaced by position), against the method and the flat `pca` codec.
 Significance: `scripts/significance_ctrl_pex.py` (paired-over-examples bootstrap).
 
-## The cleanest result: breaking salience collapses VarRate exactly to flat
+## VarRate beats both controls in every cell — magnitude varies ~8×
 
-| Llama aware, pooled over 3 tasks | meanΔ | 95% CI | verdict |
+| cell | VarRate − shuffle | VarRate − position | VarRate − flat |
 |---|---|---|---|
-| shuffle − flat | +0.50 | [−1.09, +2.13] | **TIE** |
-| position − flat | −0.77 | [−2.51, +0.98] | **TIE** |
+| Llama aware | +3.97 [+2.13, +5.94] | +5.24 [+3.15, +7.43] | +4.47 [+2.60, +6.46] |
+| Llama agnostic | +10.19 [+7.35, +13.09] | +12.46 [+9.29, +15.65] | +14.85 [+11.61, +18.06] |
+| Qwen aware | +19.51 [+16.62, +22.55] | +12.25 [+10.09, +14.59] | +15.64 [+13.00, +18.39] |
+| Qwen agnostic | +31.38 [+27.94, +34.95] | +32.35 [+28.82, +35.97] | +26.52 [+23.17, +29.98] |
 
-Both controls are *statistically indistinguishable from the flat codec*. That is stronger than "the
-controls are worse": it says salience is the entire source of VarRate's advantage, with nothing left
-over once you scramble it.
+All 12 pooled comparisons are significant. **The direction of the claim is robust; the magnitude is
+not** — it spans +3.97 (Llama aware) to +32.35 (Qwen agnostic). The commonly quoted "+19.5 shuffle /
++12.3 position" is precisely the **Qwen aware** cell and is ~5× the weakest cell. Quote a cell, or
+quote the range; do not quote one cell as the result.
 
-## VarRate beats both controls — but the magnitude is model-dependent
+## ⚠️ The controls are NOT equivalent to the flat codec in general
 
-| Llama aware | meanΔ | 95% CI | verdict |
-|---|---|---|---|
-| VarRate − shuffle, passage | +9.00 | [+5.00, +13.50] | sig. better |
-| VarRate − shuffle, gov_report | +1.50 | [+0.95, +2.04] | sig. better |
-| VarRate − shuffle, musique | +1.41 | [−2.37, +5.17] | **tie** |
-| **VarRate − shuffle, POOLED** | **+3.97** | [+2.13, +5.94] | sig. better |
-| VarRate − position, passage | +13.50 | [+9.00, +18.50] | sig. better |
-| VarRate − position, gov_report | +0.72 | [+0.15, +1.28] | sig. better |
-| VarRate − position, musique | +1.49 | [−2.51, +5.53] | **tie** |
-| **VarRate − position, POOLED** | **+5.24** | [+3.15, +7.43] | sig. better |
-| VarRate − flat, POOLED | +4.47 | [+2.60, +6.46] | sig. better |
+A tempting reading — "breaking salience collapses VarRate exactly onto flat PCA" — holds in **one
+cell only** and fails in the other three, in *both* directions:
 
-## ⚠️ Do not quote the Qwen numbers as if they were general
+| cell | shuffle − flat | position − flat |
+|---|---|---|
+| **Llama aware** | +0.50 [−1.09, +2.13] **tie** | −0.77 [−2.51, +0.98] **tie** |
+| Llama agnostic | **+4.66** [+1.96, +7.38] sig. BETTER | +2.39 [−0.44, +5.22] tie |
+| Qwen aware | **−3.87** [−6.10, −1.64] sig. WORSE | **+3.39** [+0.82, +5.98] sig. BETTER |
+| Qwen agnostic | **−4.86** [−7.36, −2.54] sig. WORSE | **−5.83** [−8.58, −3.16] sig. WORSE |
 
-Qwen/aware raw per-task deltas are much larger — mean **+19.5** vs shuffle and **+12.3** vs position
-(from `varrate 100.0/31.11/28.68` against `shuffle 63.5/27.59/10.16` and `position 89.0/26.5/7.53`).
-Llama's pooled effect is roughly **4× smaller** (+3.97 / +5.24), and **musique ties on Llama for both
-controls**. The direction of the claim holds in every pooled cell; the magnitude does not transfer
-between models, and "every task significant" is true for Qwen but **false for Llama**.
+On Llama-agnostic a *shuffled* salience map still beats flat PCA; on Qwen both controls land
+significantly below flat. So a destroyed salience signal is not simply "flat" — it can be better or
+worse than flat depending on model and regime. The defensible claim is the one above: VarRate beats
+both controls everywhere. Equivalence-to-flat is a Llama-aware coincidence.
 
-Musique being the weak task is not surprising — it is the multi-hop reasoning set, where a
-salience-guided codec has the least concentrated signal to exploit.
+## musique: weak on Llama, strongest on Qwen
+
+| musique | VarRate − shuffle | VarRate − position |
+|---|---|---|
+| Llama aware | +1.41 **tie** | +1.49 **tie** |
+| Llama agnostic | +0.70 **tie** | −1.62 **tie** |
+| Qwen aware | **+18.52** sig. | **+21.15** sig. |
+| Qwen agnostic | **+19.14** sig. | **+18.71** sig. |
+
+musique ties on **both** Llama regimes and is the **largest** effect on both Qwen regimes. This is a
+model difference, not a property of multi-hop reasoning: whatever makes salience uninformative for
+musique is specific to Llama-3.1-8B here. "Every task significant" is true for Qwen, false for Llama.
 
 ## Files
 
