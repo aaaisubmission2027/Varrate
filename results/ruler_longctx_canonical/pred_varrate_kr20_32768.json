@@ -1,0 +1,413 @@
+[
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "2626229"
+  ],
+  "needle_token_pos": 20837.0,
+  "score": 100.0,
+  "pred": ": 2626229."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "3646552"
+  ],
+  "needle_token_pos": 4486.0,
+  "score": 100.0,
+  "pred": ": 3646552."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "9363326"
+  ],
+  "needle_token_pos": 25421.0,
+  "score": 100.0,
+  "pred": ": 9363326."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "4979651"
+  ],
+  "needle_token_pos": 20838.0,
+  "score": 100.0,
+  "pred": ": 4979651."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "2221854"
+  ],
+  "needle_token_pos": 19725.0,
+  "score": 100.0,
+  "pred": ": 2221854."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "2811298"
+  ],
+  "needle_token_pos": 6643.0,
+  "score": 100.0,
+  "pred": ": 2811298."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "3086308"
+  ],
+  "needle_token_pos": 28001.0,
+  "score": 100.0,
+  "pred": ": 3086308."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "7232293"
+  ],
+  "needle_token_pos": 951.0,
+  "score": 100.0,
+  "pred": ": 7232293."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "6406444"
+  ],
+  "needle_token_pos": 23474.0,
+  "score": 100.0,
+  "pred": ": 6406444."
+ },
+ {
+  "task": "niah_multikey_1",
+  "answer": [
+   "4794319"
+  ],
+  "needle_token_pos": 17673.0,
+  "score": 100.0,
+  "pred": ": 4794319."
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "6229731",
+   "7693979",
+   "7264956",
+   "8350099"
+  ],
+  "needle_token_pos": 27935.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 7264956\n2. 7693979\n3. 8350099\n4. 6229731"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "9997381",
+   "8526486",
+   "3351868",
+   "8077999"
+  ],
+  "needle_token_pos": 24115.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 3351868\n2. 8526486\n3. 8077999\n4. 9997381"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "7381734",
+   "9002392",
+   "1098919",
+   "6901533"
+  ],
+  "needle_token_pos": 28437.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 1098919\n2. 9002392\n3. 6901533\n4. 7381734"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "7217147",
+   "2156902",
+   "9488613",
+   "6724909"
+  ],
+  "needle_token_pos": 25938.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 9488613\n2. 2156902\n3. 6724909\n4. 7217147"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "4576135",
+   "9487336",
+   "5449324",
+   "3222252"
+  ],
+  "needle_token_pos": 19091.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 5449324\n2. 9487336\n3. 3222252\n4. 4576135"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "4256752",
+   "5970190",
+   "4816534",
+   "7054579"
+  ],
+  "needle_token_pos": 28441.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 4816534\n2. 5970190\n3. 4256752\n4. 7054579"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "9130188",
+   "5013879",
+   "5606980",
+   "8379837"
+  ],
+  "needle_token_pos": 14342.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 5606980\n2. 5013879\n3. 8379837\n4. 9130188"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "7358385",
+   "6643798",
+   "1481506",
+   "9293086"
+  ],
+  "needle_token_pos": 25942.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 1481506\n2. 6643798\n3. 7358385\n4. 9293086"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "3195773",
+   "6033115",
+   "8670955",
+   "6304573"
+  ],
+  "needle_token_pos": 32590.0,
+  "score": 75.0,
+  "pred": ":\n\n1. 8670955\n2. 6033115\n3. 6304573"
+ },
+ {
+  "task": "niah_multivalue",
+  "answer": [
+   "9250138",
+   "2242892",
+   "1899411",
+   "3545556"
+  ],
+  "needle_token_pos": 29938.0,
+  "score": 100.0,
+  "pred": ":\n\n1. 1899411\n2. 2242892\n3. 3545556\n4. 9250138"
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "4226067"
+  ],
+  "needle_token_pos": 3450.0,
+  "score": 100.0,
+  "pred": ": 4226067."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "3871230"
+  ],
+  "needle_token_pos": 26272.0,
+  "score": 100.0,
+  "pred": ": 3871230."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "4694634"
+  ],
+  "needle_token_pos": 377.0,
+  "score": 100.0,
+  "pred": ": 4694634."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "4214348"
+  ],
+  "needle_token_pos": 9378.0,
+  "score": 100.0,
+  "pred": ": 4214348."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "7700828"
+  ],
+  "needle_token_pos": 17824.0,
+  "score": 100.0,
+  "pred": ": 7700828."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "4652414"
+  ],
+  "needle_token_pos": 2896.0,
+  "score": 100.0,
+  "pred": ": 4652414."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "7264956"
+  ],
+  "needle_token_pos": 21568.0,
+  "score": 100.0,
+  "pred": ": 7264956."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "2642635"
+  ],
+  "needle_token_pos": 2512.0,
+  "score": 100.0,
+  "pred": ": 2642635."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "5408072"
+  ],
+  "needle_token_pos": 28769.0,
+  "score": 100.0,
+  "pred": ": 5408072."
+ },
+ {
+  "task": "niah_single_1",
+  "answer": [
+   "2344047"
+  ],
+  "needle_token_pos": 9159.0,
+  "score": 100.0,
+  "pred": ": 2344047."
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "France",
+   "France",
+   "France",
+   "France"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " France"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "William the Conqueror",
+   "William the Conqueror",
+   "William the Conqueror"
+  ],
+  "needle_token_pos": NaN,
+  "score": 0.0,
+  "pred": " Duke William II of Normandy"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Normandy",
+   "Normandy",
+   "Normandy"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " Normandy"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Modern English",
+   "Modern English",
+   "Modern English"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " It eventually evolved into Modern English."
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Rollo",
+   "Rollo",
+   "Rollo"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " Rollo"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Norman",
+   "Norman",
+   "Norman"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " Norman"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "the Adriatic",
+   "the Adriatic",
+   "Adriatic"
+  ],
+  "needle_token_pos": NaN,
+  "score": 0.0,
+  "pred": " Albania"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Irish",
+   "Irish",
+   "Irish"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " Irish culture"
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Seine",
+   "Epte",
+   "Seine"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " The Epte."
+ },
+ {
+  "task": "qa_1",
+  "answer": [
+   "Edward the Confessor",
+   "Edward the Confessor",
+   "Edward the Confessor"
+  ],
+  "needle_token_pos": NaN,
+  "score": 100.0,
+  "pred": " Edward the Confessor"
+ }
+]

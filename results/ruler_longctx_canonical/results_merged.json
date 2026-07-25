@@ -1,0 +1,253 @@
+{
+  "full": {
+    "32768": {
+      "micro_mean": 95.0,
+      "micro_ci95": 6.75,
+      "macro_mean": 95.0,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 100.0,
+        "niah_single_1": 100.0,
+        "qa_1": 80.0
+      }
+    },
+    "65536": {
+      "micro_mean": 91.88,
+      "micro_ci95": 8.2,
+      "macro_mean": 91.88,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    },
+    "131072": {
+      "micro_mean": 90.0,
+      "micro_ci95": 8.27,
+      "macro_mean": 90.0,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 90.0,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    }
+  },
+  "snapkv_kr20": {
+    "32768": {
+      "micro_mean": 93.12,
+      "micro_ci95": 7.14,
+      "macro_mean": 93.12,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 92.5,
+        "niah_single_1": 100.0,
+        "qa_1": 80.0
+      }
+    },
+    "131072": {
+      "micro_mean": 90.0,
+      "micro_ci95": 8.45,
+      "macro_mean": 90.0,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 90.0,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    },
+    "65536": {
+      "micro_mean": 90.62,
+      "micro_ci95": 8.25,
+      "macro_mean": 90.62,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 92.5,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    }
+  },
+  "varrate_kr20": {
+    "32768": {
+      "micro_mean": 94.38,
+      "micro_ci95": 6.82,
+      "macro_mean": 94.38,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "qa_1": 80.0
+      }
+    },
+    "131072": {
+      "micro_mean": 88.75,
+      "micro_ci95": 8.48,
+      "macro_mean": 88.75,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 85.0,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    },
+    "65536": {
+      "micro_mean": 91.88,
+      "micro_ci95": 8.2,
+      "macro_mean": 91.88,
+      "n": 40,
+      "n_oom": 0,
+      "by_task": {
+        "niah_multikey_1": 100.0,
+        "niah_multivalue": 97.5,
+        "niah_single_1": 100.0,
+        "qa_1": 70.0
+      }
+    }
+  },
+  "_meta_per_slice": {
+    "ruler_local_canonical": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+      "ruler_data": "/path/to/team_workdir/ruler_local/data",
+      "n_per_task": 10,
+      "seed": 42,
+      "configs": [
+        "full",
+        "snapkv:0.20",
+        "varrate:0.20"
+      ],
+      "ctxlens": [
+        32768,
+        65536,
+        131072
+      ],
+      "maxmem": "10,10",
+      "uses_ruler_answer_prefix": true,
+      "task_mix": {
+        "32768": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        },
+        "65536": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        }
+      }
+    },
+    "s_128full": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+      "ruler_data": "/path/to/team_workdir/ruler_local/data",
+      "n_per_task": 10,
+      "seed": 42,
+      "configs": [
+        "full"
+      ],
+      "ctxlens": [
+        131072
+      ],
+      "maxmem": "10,10",
+      "uses_ruler_answer_prefix": true,
+      "task_mix": {
+        "131072": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        }
+      }
+    },
+    "s_128snap": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+      "ruler_data": "/path/to/team_workdir/ruler_local/data",
+      "n_per_task": 10,
+      "seed": 42,
+      "configs": [
+        "snapkv:0.20"
+      ],
+      "ctxlens": [
+        131072
+      ],
+      "maxmem": "10,10",
+      "uses_ruler_answer_prefix": true,
+      "task_mix": {
+        "131072": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        }
+      }
+    },
+    "s_128var": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+      "ruler_data": "/path/to/team_workdir/ruler_local/data",
+      "n_per_task": 10,
+      "seed": 42,
+      "configs": [
+        "varrate:0.20"
+      ],
+      "ctxlens": [
+        131072
+      ],
+      "maxmem": "10,10",
+      "uses_ruler_answer_prefix": true,
+      "task_mix": {
+        "131072": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        }
+      }
+    },
+    "s_64rest": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+      "ruler_data": "/path/to/team_workdir/ruler_local/data",
+      "n_per_task": 10,
+      "seed": 42,
+      "configs": [
+        "snapkv:0.20",
+        "varrate:0.20"
+      ],
+      "ctxlens": [
+        65536
+      ],
+      "maxmem": "10,10",
+      "uses_ruler_answer_prefix": true,
+      "task_mix": {
+        "65536": {
+          "niah_multikey_1": 10,
+          "niah_multivalue": 10,
+          "niah_single_1": 10,
+          "qa_1": 10
+        }
+      }
+    }
+  }
+}
