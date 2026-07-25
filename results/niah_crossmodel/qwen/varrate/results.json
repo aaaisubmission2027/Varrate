@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "haystack": "paul_graham(context)@43e65341",
+    "haystack_rev": "43e65341c5f16ed179e3bc14f91c9104b5c98399",
+    "seed_env": "1234",
+    "maxmem": "10,10",
+    "depths": [
+      10,
+      30,
+      50,
+      70,
+      90
+    ],
+    "nvar": 15,
+    "configs": [
+      "varrate:0.20"
+    ]
+  },
+  "varrate_kr20": {
+    "16384": {
+      "acc": 85.3,
+      "n": 75,
+      "n_excluded": 0,
+      "real_len": 16248,
+      "seed": 1234,
+      "by_depth": {
+        "10": 60.0,
+        "30": 100.0,
+        "50": 73.3,
+        "70": 93.3,
+        "90": 100.0
+      }
+    },
+    "32768": {
+      "acc": 77.3,
+      "n": 75,
+      "n_excluded": 0,
+      "real_len": 32632,
+      "seed": 1234,
+      "by_depth": {
+        "10": 53.3,
+        "30": 86.7,
+        "50": 53.3,
+        "70": 93.3,
+        "90": 100.0
+      }
+    }
+  }
+}

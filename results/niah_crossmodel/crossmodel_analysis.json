@@ -1,0 +1,166 @@
+{
+  "provenance": {
+    "groups": {
+      "llama": [
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical/main_full",
+          "seed": "1234",
+          "excluded": 0
+        },
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical/main_snapkv",
+          "seed": "1234",
+          "excluded": 0
+        },
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical/main_varrate",
+          "seed": "1234",
+          "excluded": 0
+        }
+      ],
+      "qwen": [
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical_qwen/main_full",
+          "seed": "1234",
+          "excluded": 0
+        },
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical_qwen/main_snapkv",
+          "seed": "1234",
+          "excluded": 0
+        },
+        {
+          "dir": "/path/to/team_workdir/kvpress_results/niah_canonical_qwen/main_varrate",
+          "seed": "1234",
+          "excluded": 0
+        }
+      ]
+    },
+    "pairs": [
+      [
+        32768,
+        16384
+      ]
+    ]
+  },
+  "tests": {
+    "llama": [
+      {
+        "tag": "full",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 1,
+        "c": 0,
+        "delta_pp": 1.33,
+        "ci95": [
+          0.0,
+          4.0
+        ],
+        "p_mcnemar": 1.0,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 1.0
+      },
+      {
+        "tag": "snapkv_kr20",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 0,
+        "c": 23,
+        "delta_pp": -30.67,
+        "ci95": [
+          -41.33,
+          -20.0
+        ],
+        "p_mcnemar": 2.384185791015625e-07,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 7.152557373046875e-07
+      },
+      {
+        "tag": "varrate_kr20",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 0,
+        "c": 0,
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_mcnemar": 1.0,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 1.0
+      }
+    ],
+    "qwen": [
+      {
+        "tag": "full",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 0,
+        "c": 0,
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_mcnemar": 1.0,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 1.0
+      },
+      {
+        "tag": "snapkv_kr20",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 1,
+        "c": 3,
+        "delta_pp": -2.67,
+        "ci95": [
+          -8.0,
+          2.67
+        ],
+        "p_mcnemar": 0.625,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 1.0
+      },
+      {
+        "tag": "varrate_kr20",
+        "A": 32768,
+        "B": 16384,
+        "n_pairs": 75,
+        "b": 4,
+        "c": 10,
+        "delta_pp": -8.0,
+        "ci95": [
+          -17.33,
+          1.33
+        ],
+        "p_mcnemar": 0.1795654296875,
+        "seeds": [
+          "1234(n=75)"
+        ],
+        "warn": null,
+        "p_holm": 0.5386962890625
+      }
+    ]
+  }
+}
