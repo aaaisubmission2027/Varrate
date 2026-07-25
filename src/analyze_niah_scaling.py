@@ -218,6 +218,7 @@ def main():
     if len(names) > 1:
         cross_group_table(names, groups)
     if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)   # --out into a fresh dir must work
         json.dump({"provenance": prov, "tests": results}, open(args.out, "w"), indent=2)
         print(f"\nwrote {args.out}")
 
