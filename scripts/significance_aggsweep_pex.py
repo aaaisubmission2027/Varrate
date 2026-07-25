@@ -23,12 +23,16 @@ CONTRASTS = [  # (label, a_tag, b_tag): reported as a-b, + => a better
     ("VarRate - flat   @KR12", "varrate_kr12", "pca_kr12"),
     ("VarRate@KR12 - KIVI-2 ", "varrate_kr12", "kivi_k2v2"),     # the memory-matched quantization reference
 ]
-CELLS = [("Llama", f"{RES}/aggsweep_pex_llama/aware"), ("Qwen", f"{RES}/aggsweep_pex_qwen/aware")]
+import glob as _glob
+CELLS = [("Llama", f"{RES}/aggsweep_pex_llama"), ("Qwen", f"{RES}/aggsweep_pex_qwen")]   # model ROOT; slices live in subdirs
 
 
 def load(d, tag, task):
-    f = os.path.join(d, f"pex_{tag}_{task}.json")
-    return json.load(open(f)) if os.path.exists(f) else None
+    # KR-slices write pex to per-slice subdirs (kr8/kr10/kr12) -- and the old monolith used aware/.
+    # Glob both layouts; per-(tag,task) pex files never collide across slices, so the first hit is THE cell.
+    hits = _glob.glob(os.path.join(d, "*", f"pex_{tag}_{task}.json")) + \
+           _glob.glob(os.path.join(d, f"pex_{tag}_{task}.json"))
+    return json.load(open(hits[0])) if hits else None
 
 
 def boot_ci(diffs, B, rng):
