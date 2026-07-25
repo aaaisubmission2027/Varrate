@@ -18,9 +18,13 @@
 #   n=2 and n=8 at 32768, same task
 # and reporting the implied fixed cost + marginal per-sample cost, then extrapolating the real sweep.
 #
-# Deliberately NOT on a GPU partition and NOT on a login node: generation is pure CPU text assembly,
-# so a GPU allocation would be wasted, and a possibly-multi-hour CPU job does not belong on a login
-# node (the ablation branch's script says to run it there).
+# RUN THIS ON THE LOGIN NODE:  bash scripts/probe_ruler_gen_timing.sh
+# The SBATCH header above is vestigial -- this account (bdjd-delta-gpu) is GPU-type, and SLURM rejects
+# CPU-partition jobs from it ("Jobs requesting no GPU resources must be submitted under CPU type
+# accounts"). Submitting to a GPU partition instead would burn GPU-hours on pure CPU text assembly
+# (the allocation has ~260 GPU-hours left), and compute nodes here frequently have no outbound
+# network, which this step needs (git clone + corpus downloads). So the login node is both the only
+# and the correct option -- which is what the ablation branch's own setup script says too.
 #
 # Isolation (audit F4-6): RULER's generator needs nltk/tenacity/wonderwords/html2text/beautifulsoup4,
 # which this project's env does not otherwise use. They go into a THROWAWAY venv, never into the
