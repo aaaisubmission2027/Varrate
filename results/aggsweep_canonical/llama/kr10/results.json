@@ -1,0 +1,62 @@
+{
+  "snapkv_kr10": {
+    "passage_retrieval_en": {
+      "mean": 100.0,
+      "n": 200,
+      "std": 0.0,
+      "ci95": 0.0
+    },
+    "gov_report": {
+      "mean": 25.89,
+      "n": 200,
+      "std": 4.09,
+      "ci95": 0.567
+    },
+    "musique": {
+      "mean": 27.62,
+      "n": 200,
+      "std": 40.069,
+      "ci95": 5.553
+    }
+  },
+  "varrate_kr10": {
+    "passage_retrieval_en": {
+      "mean": 99.5,
+      "n": 200,
+      "std": 7.053,
+      "ci95": 0.978
+    },
+    "gov_report": {
+      "mean": 25.52,
+      "n": 200,
+      "std": 4.211,
+      "ci95": 0.584
+    },
+    "musique": {
+      "mean": 28.35,
+      "n": 200,
+      "std": 39.985,
+      "ci95": 5.542
+    }
+  },
+  "pca_kr10": {
+    "passage_retrieval_en": {
+      "mean": 87.0,
+      "n": 200,
+      "std": 33.63,
+      "ci95": 4.661
+    },
+    "gov_report": {
+      "mean": 25.04,
+      "n": 200,
+      "std": 4.057,
+      "ci95": 0.562
+    },
+    "musique": {
+      "mean": 18.76,
+      "n": 200,
+      "std": 33.622,
+      "ci95": 4.66
+    }
+  }
+}

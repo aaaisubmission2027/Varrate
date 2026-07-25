@@ -1,0 +1,78 @@
+====================================================================================================
+Aggressive-budget sweep paired-over-examples bootstrap (a - b; + => first named config better)
+====================================================================================================
+
+### Llama, aware   [/path/to/team_workdir/kvpress_results/aggsweep_pex_llama]
+    VarRate - SnapKV @KR8  | passage_retrieval_en meanΔ= -5.00  95%CI[ -8.00, -2.00]  n=200  -> sig. WORSE
+    VarRate - SnapKV @KR8  | gov_report          meanΔ= -0.53  95%CI[ -1.07, +0.02]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR8  | musique             meanΔ= -5.92  95%CI[-10.69, -1.31]  n=200  -> sig. WORSE
+    ** VarRate - SnapKV @KR8  | POOLED (3 tasks)    meanΔ= -3.81  95%CI[ -5.72, -1.95]  n=600  -> sig. WORSE
+
+    VarRate - SnapKV @KR10 | passage_retrieval_en meanΔ= -0.50  95%CI[ -1.50, +0.00]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR10 | gov_report          meanΔ= -0.37  95%CI[ -0.91, +0.16]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR10 | musique             meanΔ= +0.73  95%CI[ -2.73, +4.34]  n=200  -> TIE (n.s.)
+    ** VarRate - SnapKV @KR10 | POOLED (3 tasks)    meanΔ= -0.05  95%CI[ -1.26, +1.19]  n=600  -> TIE (n.s.)
+
+    VarRate - SnapKV @KR12 | passage_retrieval_en meanΔ= +0.00  95%CI[ +0.00, +0.00]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR12 | gov_report          meanΔ= +0.20  95%CI[ -0.35, +0.73]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR12 | musique             meanΔ= +2.84  95%CI[ -0.44, +6.33]  n=200  -> TIE (n.s.)
+    ** VarRate - SnapKV @KR12 | POOLED (3 tasks)    meanΔ= +1.01  95%CI[ -0.10, +2.18]  n=600  -> TIE (n.s.)
+
+    VarRate - flat   @KR8  | passage_retrieval_en meanΔ= +4.78  95%CI[ +0.53, +9.20]  n=200  -> sig. BETTER
+    VarRate - flat   @KR8  | gov_report          meanΔ= +0.51  95%CI[ +0.14, +0.89]  n=200  -> sig. BETTER
+    VarRate - flat   @KR8  | musique             meanΔ= +4.56  95%CI[ +0.99, +8.24]  n=200  -> sig. BETTER
+    ** VarRate - flat   @KR8  | POOLED (3 tasks)    meanΔ= +3.29  95%CI[ +1.44, +5.19]  n=600  -> sig. BETTER
+
+    VarRate - flat   @KR10 | passage_retrieval_en meanΔ=+12.50  95%CI[ +8.00,+17.00]  n=200  -> sig. BETTER
+    VarRate - flat   @KR10 | gov_report          meanΔ= +0.49  95%CI[ +0.05, +0.93]  n=200  -> sig. BETTER
+    VarRate - flat   @KR10 | musique             meanΔ= +9.59  95%CI[ +4.95,+14.37]  n=200  -> sig. BETTER
+    ** VarRate - flat   @KR10 | POOLED (3 tasks)    meanΔ= +7.53  95%CI[ +5.36, +9.81]  n=600  -> sig. BETTER
+
+    VarRate - flat   @KR12 | passage_retrieval_en meanΔ=+12.50  95%CI[ +8.00,+17.50]  n=200  -> sig. BETTER
+    VarRate - flat   @KR12 | gov_report          meanΔ= +0.09  95%CI[ -0.38, +0.56]  n=200  -> TIE (n.s.)
+    VarRate - flat   @KR12 | musique             meanΔ= +8.52  95%CI[ +3.30,+13.87]  n=200  -> sig. BETTER
+    ** VarRate - flat   @KR12 | POOLED (3 tasks)    meanΔ= +7.04  95%CI[ +4.69, +9.51]  n=600  -> sig. BETTER
+
+    VarRate@KR12 - KIVI-2  | passage_retrieval_en meanΔ= -0.50  95%CI[ -1.50, +0.00]  n=200  -> TIE (n.s.)
+    VarRate@KR12 - KIVI-2  | gov_report          meanΔ= -8.46  95%CI[ -9.19, -7.73]  n=200  -> sig. WORSE
+    VarRate@KR12 - KIVI-2  | musique             meanΔ= +1.48  95%CI[ -2.02, +5.03]  n=200  -> TIE (n.s.)
+    ** VarRate@KR12 - KIVI-2  | POOLED (3 tasks)    meanΔ= -2.49  95%CI[ -3.77, -1.20]  n=600  -> sig. WORSE
+
+
+### Qwen, aware   [/path/to/team_workdir/kvpress_results/aggsweep_pex_qwen]
+    VarRate - SnapKV @KR8  | passage_retrieval_en meanΔ=-70.21  95%CI[-76.50,-63.88]  n=200  -> sig. WORSE
+    VarRate - SnapKV @KR8  | gov_report          meanΔ= -4.57  95%CI[ -5.35, -3.78]  n=200  -> sig. WORSE
+    VarRate - SnapKV @KR8  | musique             meanΔ=-20.44  95%CI[-25.38,-15.75]  n=200  -> sig. WORSE
+    ** VarRate - SnapKV @KR8  | POOLED (3 tasks)    meanΔ=-31.74  95%CI[-35.23,-28.31]  n=600  -> sig. WORSE
+
+    VarRate - SnapKV @KR10 | passage_retrieval_en meanΔ= -1.17  95%CI[ -2.67, +0.00]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR10 | gov_report          meanΔ= +0.87  95%CI[ +0.30, +1.42]  n=200  -> sig. BETTER
+    VarRate - SnapKV @KR10 | musique             meanΔ= -4.93  95%CI[ -9.16, -0.79]  n=200  -> sig. WORSE
+    ** VarRate - SnapKV @KR10 | POOLED (3 tasks)    meanΔ= -1.74  95%CI[ -3.24, -0.28]  n=600  -> sig. WORSE
+
+    VarRate - SnapKV @KR12 | passage_retrieval_en meanΔ= -0.50  95%CI[ -1.50, +0.00]  n=200  -> TIE (n.s.)
+    VarRate - SnapKV @KR12 | gov_report          meanΔ= +1.21  95%CI[ +0.71, +1.71]  n=200  -> sig. BETTER
+    VarRate - SnapKV @KR12 | musique             meanΔ= +0.58  95%CI[ -3.11, +4.33]  n=200  -> TIE (n.s.)
+    ** VarRate - SnapKV @KR12 | POOLED (3 tasks)    meanΔ= +0.43  95%CI[ -0.84, +1.74]  n=600  -> TIE (n.s.)
+
+    VarRate - flat   @KR8  | passage_retrieval_en meanΔ= -0.17  95%CI[ -1.50, +1.00]  n=200  -> TIE (n.s.)
+    VarRate - flat   @KR8  | gov_report          meanΔ= +0.38  95%CI[ -0.15, +0.93]  n=200  -> TIE (n.s.)
+    VarRate - flat   @KR8  | musique             meanΔ= -0.13  95%CI[ -0.49, +0.14]  n=200  -> TIE (n.s.)
+    ** VarRate - flat   @KR8  | POOLED (3 tasks)    meanΔ= +0.03  95%CI[ -0.45, +0.45]  n=600  -> TIE (n.s.)
+
+    VarRate - flat   @KR10 | passage_retrieval_en meanΔ=+61.53  95%CI[+54.87,+68.17]  n=200  -> sig. BETTER
+    VarRate - flat   @KR10 | gov_report          meanΔ= +4.25  95%CI[ +3.57, +4.94]  n=200  -> sig. BETTER
+    VarRate - flat   @KR10 | musique             meanΔ=+15.50  95%CI[+11.47,+19.81]  n=200  -> sig. BETTER
+    ** VarRate - flat   @KR10 | POOLED (3 tasks)    meanΔ=+27.10  95%CI[+23.83,+30.44]  n=600  -> sig. BETTER
+
+    VarRate - flat   @KR12 | passage_retrieval_en meanΔ=+53.50  95%CI[+46.75,+60.25]  n=200  -> sig. BETTER
+    VarRate - flat   @KR12 | gov_report          meanΔ= +3.60  95%CI[ +2.90, +4.30]  n=200  -> sig. BETTER
+    VarRate - flat   @KR12 | musique             meanΔ=+22.07  95%CI[+17.24,+27.13]  n=200  -> sig. BETTER
+    ** VarRate - flat   @KR12 | POOLED (3 tasks)    meanΔ=+26.39  95%CI[+23.19,+29.73]  n=600  -> sig. BETTER
+
+    VarRate@KR12 - KIVI-2  | passage_retrieval_en meanΔ= +4.55  95%CI[ +2.00, +7.55]  n=200  -> sig. BETTER
+    VarRate@KR12 - KIVI-2  | gov_report          meanΔ= -4.76  95%CI[ -5.35, -4.17]  n=200  -> sig. WORSE
+    VarRate@KR12 - KIVI-2  | musique             meanΔ= -4.56  95%CI[ -7.79, -1.60]  n=200  -> sig. WORSE
+    ** VarRate@KR12 - KIVI-2  | POOLED (3 tasks)    meanΔ= -1.59  95%CI[ -3.01, -0.15]  n=600  -> sig. WORSE
+
+====================================================================================================
