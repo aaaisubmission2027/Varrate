@@ -1,0 +1,133 @@
+{
+  "_meta": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "basis": "/path/to/team_workdir/pca_bases_llama31.pt",
+    "longbench_rev": "2e9ade51ebf45d98942056c0716234f9d5d257d5",
+    "query_aware": true,
+    "n_sampled": 22,
+    "warmup": 4,
+    "repeats": 3,
+    "configs": [
+      "full",
+      "snapkv:0.20",
+      "varrate:0.20",
+      "kivi:2:2"
+    ],
+    "layers": 32,
+    "host": "gpua003.delta.ncsa.illinois.edu",
+    "slurm_job": "20486457",
+    "exclusive": "unknown"
+  },
+  "full": {
+    "gov_report": {
+      "rep0_mean_s": 18.161,
+      "rep0_std_s": 5.266,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 483.2,
+      "median_gen_tokens": 491.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 18.717,
+      "rep1_std_s": 5.47,
+      "rep2_mean_s": 18.199,
+      "rep2_std_s": 5.448
+    }
+  },
+  "snapkv_kr20": {
+    "gov_report": {
+      "rep0_mean_s": 16.884,
+      "rep0_std_s": 3.821,
+      "rep0_compress_s_per_call": 0.01167,
+      "rep0_compress_frac": 0.0221,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 453.2,
+      "median_gen_tokens": 451.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 16.672,
+      "rep1_std_s": 4.282,
+      "rep1_compress_s_per_call": 0.00611,
+      "rep1_compress_frac": 0.0117,
+      "rep2_mean_s": 16.764,
+      "rep2_std_s": 3.472,
+      "rep2_compress_s_per_call": 0.00541,
+      "rep2_compress_frac": 0.0103
+    }
+  },
+  "varrate_kr20": {
+    "gov_report": {
+      "rep0_mean_s": 17.519,
+      "rep0_std_s": 6.177,
+      "rep0_compress_s_per_call": 0.02502,
+      "rep0_compress_frac": 0.0457,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 442.3,
+      "median_gen_tokens": 442.5,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 17.525,
+      "rep1_std_s": 6.171,
+      "rep1_compress_s_per_call": 0.02508,
+      "rep1_compress_frac": 0.0458,
+      "rep2_mean_s": 17.579,
+      "rep2_std_s": 6.139,
+      "rep2_compress_s_per_call": 0.02515,
+      "rep2_compress_frac": 0.0458
+    }
+  },
+  "kivi_k2v2": {
+    "gov_report": {
+      "rep0_mean_s": 17.409,
+      "rep0_std_s": 5.596,
+      "rep0_compress_s_per_call": 0.00142,
+      "rep0_compress_frac": 0.0026,
+      "n": 18,
+      "mean_ctx_tokens": 15785.1,
+      "mean_gen_tokens": 456.8,
+      "median_gen_tokens": 452.0,
+      "max_new_tokens": 532,
+      "rep1_mean_s": 18.099,
+      "rep1_std_s": 6.388,
+      "rep1_compress_s_per_call": 0.00392,
+      "rep1_compress_frac": 0.0069,
+      "rep2_mean_s": 17.606,
+      "rep2_std_s": 6.082,
+      "rep2_compress_s_per_call": 0.0023,
+      "rep2_compress_frac": 0.0042
+    }
+  },
+  "_paired_summary": {
+    "gov_report": {
+      "snapkv_kr20": {
+        "mean_s": 16.774,
+        "overhead_pct": -6.1,
+        "ci95": [
+          -12.6,
+          0.2
+        ],
+        "verdict": "n.s. (CI spans 0)"
+      },
+      "varrate_kr20": {
+        "mean_s": 17.541,
+        "overhead_pct": -4.7,
+        "ci95": [
+          -10.1,
+          0.4
+        ],
+        "verdict": "n.s. (CI spans 0)"
+      },
+      "kivi_k2v2": {
+        "mean_s": 17.705,
+        "overhead_pct": -3.6,
+        "ci95": [
+          -9.6,
+          2.5
+        ],
+        "verdict": "n.s. (CI spans 0)"
+      },
+      "full": {
+        "mean_s": 18.359
+      }
+    }
+  }
+}

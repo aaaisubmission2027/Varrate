@@ -24,7 +24,7 @@ passed smoke is part of the evidence a run is trustworthy). Rank/attention trace
 | 5 | Floor r_min | [`05_floor_rmin/`](05_floor_rmin/) | ✅ bootstrap | Floor never *helps*; at KR15 removing it is significantly *better* (+0.24 pooled) |
 | D1 | NIAH long-context (Llama) | [`D1_niah_longcontext_llama/`](D1_niah_longcontext_llama/) | ✅ reproduced | `tab:niah` matches exactly; 64K dip confirmed on a 3rd needle seed |
 | D2 | Aggressive-budget KR8–12 | [`D2_aggsweep_budget/`](D2_aggsweep_budget/) | ✅ reproduced | All 4 acids exact; rerun matched a prior run **168/168 values, byte-for-byte** |
-| D3 | Measured latency | [`D3_latency/`](D3_latency/) | ⚠️ **partial** | passage complete (3 reps); gov_report missing 1 repeat, rerun job `20486457` still queued |
+| D3 | Measured latency | [`D3_latency/`](D3_latency/) | ✅ complete | VarRate **+42.9%** on prefill-dominated retrieval, **−4.5% n.s.** on decode-dominated summarization — overhead is entirely front-loaded |
 | D4 | Basis-rank cap R | [`D4_rankcap_basis/`](D4_rankcap_basis/) | ✅ acid 3/3 | R=1024 exactly reproduces canonical cells; R=2048 buys nothing over R=1024 |
 | D5/F4 | RULER 32K–128K | [`D5_F4_ruler_longctx/`](D5_F4_ruler_longctx/) | ✅ 9/9 cells | All `oom=0`; ordering (VarRate > SnapKV) reverses at 128K, inside noise (n=40) |
 | F1 | NIAH dip significance | [`F1_niah_dip_significance/`](F1_niah_dip_significance/) | ✅ n=225 | Both disputed cells now significant: dip −10.2pp / recovery +10.2pp, p_holm=1.7e-06, b/c 0/23 and 23/0 |
@@ -32,8 +32,10 @@ passed smoke is part of the evidence a run is trustworthy). Rank/attention trace
 | F3 | NIAH rank trace | [`F3_niah_ranktrace/`](F3_niah_ranktrace/) | ✅ reran twice, identical | Allocation **excluded** as the dip's mechanism (needle rank +44.3pp at 64K, n.s.) |
 | F5 | Floor phase boundary | [`F5_floor_phase_boundary/`](F5_floor_phase_boundary/) | ✅ | κ\* = 7.42% derived from `waterfill`'s closed form, then verified: saturation between KR8/KR7 |
 
-**13 of 14 complete and verified. D3 is the only open item** — not wrong, unfinished; its README is
-labeled PARTIAL and states exactly what's missing.
+**All 14 complete and verified.** D3 was the last to land (job 20486457, COMPLETED 1:27:06 on
+2026-07-25); its gov_report half had to be rerun after the combined job timed out, and the timeout
+incidentally produced a warm-vs-cold control proving task-slicing does not perturb the wall-clock
+measurement (max |Δ| 3.3% against a 20–35% per-example std).
 
 ## What "verified" means here
 
